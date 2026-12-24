@@ -25,6 +25,8 @@ For AI agents: open a tool's page to see what the tool is for and how it is used
 | [harness-2609](tools/harness-2609.md) | Coding agent harness that implements the design recommendations of arXiv 2609.00006, each traced to a test | 0 |
 | [rhythm-wheel](tools/rhythm-wheel.md) | See a rhythm as a circle. Turn the rings until eleven dance rhythms fall into place, hear them and see the steps. Works offline. | 1 |
 
+A scheduled job rebuilds these pages from the posts once a day.
+
 ## License
 
 [Apache License 2.0](LICENSE). Each tool has its own license in its repository.

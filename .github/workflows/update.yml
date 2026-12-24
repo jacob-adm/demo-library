@@ -1,0 +1,26 @@
+name: update
+# Rebuilds the pages from the public posts and commits them when they changed.
+on:
+  schedule:
+    - cron: "17 9 * * *"
+  workflow_dispatch:
+permissions: {}
+concurrency: update
+jobs:
+  update:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: python3 scripts/build.py .
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Commit the pages if they changed
+        run: |
+          git add README.md tools
+          git diff --cached --quiet && exit 0
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Update the pages from the posts"
+          git push
