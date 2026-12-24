@@ -15,8 +15,9 @@ Steps to repeat it:
 1. Make one context for each client, here Bakery and Law firm.
 2. Save a prompt called "Closing notice" in each. Bakery: Warm, chatty and a little funny, at most 40 words. Law firm: Formal and brief, no humor, at most 40 words. Both end with: Use only these facts: {{facts}}. Give me only the notice.
 3. Open the Bakery context and its prompt, and type the dates in the {{facts}} field.
+4. Press Copy result and give it to an AI:
 ```sh
-4. Press Copy result and give it to an AI: xclip -o -selection clipboard | claude -p
+xclip -o -selection clipboard | claude -p
 ```
 5. Open the Law firm context and its prompt. The dates are still filled in. Repeat step 4.
 Result: a playful notice for the bakery and a formal one for the law firm, with the same dates.
@@ -31,8 +32,9 @@ PromptPro can keep a prompt for the mail you should not send yet. You paste in t
 Steps to repeat it:
 1. Save this prompt as "Before I send this": Rewrite this mail so it is calm, clear and firm. Keep every fact, number, date and consequence. Add nothing. Give me only the mail. {{clipboard}}
 2. Copy the angry draft and open the prompt in PromptPro. The draft is filled in at {{clipboard}}.
+3. Press Copy result and give it to an AI:
 ```sh
-3. Press Copy result and give it to an AI: xclip -o -selection clipboard | claude -p
+xclip -o -selection clipboard | claude -p
 ```
 4. Paste the answer over the draft.
 Result: a calm mail with the order number, the deadline and the warning still in it.
@@ -48,8 +50,9 @@ Steps to repeat it:
 1. Save this prompt: A customer wrote the mail below. First tell me in one English sentence what they want. Then write a short, friendly reply in their language that says: {{answer}} Then give the same reply in English, so I can check it. Plain text, no headings, and add no promises. {{clipboard}}
 2. Copy the customer's mail and open the prompt. The mail is filled in at {{clipboard}}.
 3. Type your answer in English in the {{answer}} field.
+4. Press Copy result and give it to an AI:
 ```sh
-4. Press Copy result and give it to an AI: xclip -o -selection clipboard | claude -p
+xclip -o -selection clipboard | claude -p
 ```
 Result: what the customer wants, a German reply and an English copy.
 
@@ -63,8 +66,9 @@ PromptPro lets you improve a prompt once and keep the gain. Here a summary of me
 The command: PromptPro installs it as promptpro-cli. Link it as promptpro to type the short name used here.
 Steps to repeat it:
 1. The saved prompt "Meeting notes" says: Summarize these meeting notes in plain text. {{clipboard}}
+2. In a terminal:
 ```sh
-2. In a terminal: promptpro use "meeting notes" < notes.txt | claude -p
+promptpro use "meeting notes" < notes.txt | claude -p
 ```
 Result: a general summary.
 3. In PromptPro change the prompt to: List only what someone has to do. One line each: who, what, by when. Write "nobody yet" if no one took it. Leave out the rest. {{clipboard}}
@@ -82,8 +86,9 @@ The command: PromptPro installs it as promptpro-cli. Link it as promptpro to typ
 Steps to repeat it:
 1. In PromptPro press New and save this prompt: Write the update. Write a message of at most 50 words to a {{reader}} about the note below. Say only what that reader needs, in their words. Leave out the rest, and add nothing. {{clipboard}}
 2. {{reader}} is a blank you fill each time. {{clipboard}} takes the note.
+3. In a terminal, once for each reader:
 ```sh
-3. In a terminal, once for each reader: promptpro use "write the update" --set reader="customer" < note.txt | claude -p
+promptpro use "write the update" --set reader="customer" < note.txt | claude -p
 ```
 4. Do the same for the warehouse manager and the developer.
 Result: three different messages from one note.
@@ -97,14 +102,16 @@ PromptPro can give a new team its prompts in one go. An AI writes 18 for a suppo
 **What it shows:** Screen recording of the PromptPro app. The shop is made up. The waits are sped up.
 The command: PromptPro installs it as promptpro-cli. Link it as promptpro to type the short name used here.
 Steps to repeat it:
+1. A saved prompt called "Fill a context" asks an AI for a PromptPro import file with 18 prompts for a team. In a terminal:
 ```sh
-1. A saved prompt called "Fill a context" asks an AI for a PromptPro import file with 18 prompts for a team. In a terminal: promptpro use "fill a context" --set team="customer support in a plant shop" | claude -p > support.json
+promptpro use "fill a context" --set team="customer support in a plant shop" | claude -p > support.json
 ```
 2. In PromptPro open Settings, choose Import prompts and pick support.json. Result: 18 added, in one new context.
 3. Open the new context. The prompts are sorted in the categories Replies, Refunds, Orders, Bugs, Handover and Writing.
 4. Copy a customer's mail and open "Answer a late delivery". The {{clipboard}} blank is filled with the mail.
+5. Press Copy result and give it to an AI:
 ```sh
-5. Press Copy result and give it to an AI: xclip -o -selection clipboard | claude -p
+xclip -o -selection clipboard | claude -p
 ```
 Result: a reply to check and send.
 
