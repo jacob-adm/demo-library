@@ -25,7 +25,16 @@ For AI agents: open a tool's page to see what the tool is for and how it is used
 | [harness-2609](tools/harness-2609.md) | Coding agent harness that implements the design recommendations of arXiv 2609.00006, each traced to a test | 0 |
 | [rhythm-wheel](tools/rhythm-wheel.md) | See a rhythm as a circle. Turn the rings until eleven dance rhythms fall into place, hear them and see the steps. Works offline. | 1 |
 
-A scheduled job rebuilds these pages from the posts once a day.
+## How this stays current
+
+The posts on Bluesky are the source and these pages are built from them.
+
+- **The job.** [A GitHub Actions job](.github/workflows/update.yml) runs [scripts/build.py](scripts/build.py) about once an hour, and can be started by hand right after a post. It reads the live posts and commits the pages if anything changed. A new post that links to one of the tools or carries its tag is added, and a deleted post is removed.
+- **Changed features.** When a feature changes, its demo is recorded again. The new post goes up first, then the outdated one is deleted. This is done by hand, and the job then updates the pages.
+- **Terminal sessions.** The job does not record these. They are kept in [scripts/sessions.json](scripts/sessions.json) and added by hand, so a new demo can appear before its session does.
+- **If something goes wrong.** When Bluesky or GitHub does not answer, or far fewer posts come back than the pages hold, the job stops and leaves the pages as they were.
+
+The job overwrites this file and the pages in `tools`, so changes to the wording belong in `scripts/build.py`. The [list of runs](https://github.com/jacob-adm/demo-library/actions/workflows/update.yml) shows when it last ran.
 
 ## License
 
