@@ -119,7 +119,7 @@ t = ("# Demo library\n\nShort demos of my open-source tools, grouped by tool. Ea
      "how it is used. Where a page shows a terminal session, it is what was typed in the clip and what the tool printed. "
      "The projects in the demos are mostly made up and their files are not included, so use the sessions as examples and read the tool's own documentation before you run anything.\n\n"
      "| Tool | What it does | Demos |\n|---|---|---|\n" + "\n".join(rows) + "\n"
-     "\nA scheduled job rebuilds these pages from the live posts every hour.\n"
+     "\nA scheduled job rebuilds these pages from the live posts about once an hour.\n"
      "\n## License\n\n[Apache License 2.0](LICENSE). Each tool has its own license in its repository.\n")
 for old in (OUT / "tools").glob("*.md"):
     if old.stem.lower() not in pages: old.unlink()
