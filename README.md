@@ -29,12 +29,12 @@ For AI agents: open a tool's page to see what the tool is for and how it is used
 
 The posts on Bluesky are the source and these pages are built from them.
 
-- **The job.** [A GitHub Actions job](.github/workflows/update.yml) runs [scripts/build.py](scripts/build.py) about once an hour, and can be started by hand right after a post. It reads the live posts and commits the pages if anything changed. A new post is added and a deleted post is removed.
+- **The job.** [A GitHub Actions job](.github/workflows/update.yml) runs [scripts/build.py](scripts/build.py) about once an hour, and can be started by hand right after a post. It reads the live posts and commits the pages if anything changed. A new post that links to one of the tools or carries its tag is added, and a deleted post is removed.
 - **Changed features.** When a feature changes, its demo is recorded again. The new post goes up first, then the outdated one is deleted. This is done by hand, and the job then updates the pages.
 - **Terminal sessions.** The job does not record these. They are kept in [scripts/sessions.json](scripts/sessions.json) and added by hand, so a new demo can appear before its session does.
 - **If something goes wrong.** When Bluesky or GitHub does not answer, or far fewer posts come back than the pages hold, the job stops and leaves the pages as they were.
 
-The job overwrites this file and everything in `tools`, so changes to the wording belong in `scripts/build.py`. The [list of runs](https://github.com/jacob-adm/demo-library/actions/workflows/update.yml) shows when it last ran.
+The job overwrites this file and the pages in `tools`, so changes to the wording belong in `scripts/build.py`. The [list of runs](https://github.com/jacob-adm/demo-library/actions/workflows/update.yml) shows when it last ran.
 
 ## License
 

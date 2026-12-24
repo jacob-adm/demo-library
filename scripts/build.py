@@ -122,11 +122,11 @@ t = ("# Demo library\n\nShort demos of my open-source tools, grouped by tool. Ea
      "\n## How this stays current\n\n"
      "The posts on Bluesky are the source and these pages are built from them.\n\n"
      "- **The job.** [A GitHub Actions job](.github/workflows/update.yml) runs [scripts/build.py](scripts/build.py) about once an hour, and can be started by hand right after a post. "
-     "It reads the live posts and commits the pages if anything changed. A new post is added and a deleted post is removed.\n"
+     "It reads the live posts and commits the pages if anything changed. A new post that links to one of the tools or carries its tag is added, and a deleted post is removed.\n"
      "- **Changed features.** When a feature changes, its demo is recorded again. The new post goes up first, then the outdated one is deleted. This is done by hand, and the job then updates the pages.\n"
      "- **Terminal sessions.** The job does not record these. They are kept in [scripts/sessions.json](scripts/sessions.json) and added by hand, so a new demo can appear before its session does.\n"
      "- **If something goes wrong.** When Bluesky or GitHub does not answer, or far fewer posts come back than the pages hold, the job stops and leaves the pages as they were.\n\n"
-     "The job overwrites this file and everything in `tools`, so changes to the wording belong in `scripts/build.py`. "
+     "The job overwrites this file and the pages in `tools`, so changes to the wording belong in `scripts/build.py`. "
      "The [list of runs](https://github.com/jacob-adm/demo-library/actions/workflows/update.yml) shows when it last ran.\n"
      "\n## License\n\n[Apache License 2.0](LICENSE). Each tool has its own license in its repository.\n")
 for old in (OUT / "tools").glob("*.md"):
