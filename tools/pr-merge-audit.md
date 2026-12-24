@@ -1,0 +1,92 @@
+# pr-merge-audit
+
+Merge-tests all open pull requests together and reports which combine, conflict or break tests.
+
+Install and full documentation: https://github.com/jacob-adm/pr-merge-audit
+
+## Demos
+
+pr-merge-audit can test how pull requests merge without running any of their code. Useful when one comes from a stranger. In this made-up project two change the same line, and a command in a setup file never runs.
+
+**What it shows:** Terminal recording with a made-up project. One of five pull requests has a setup file that runs a command. pr-merge-audit merges them with the merge-only option. Four merge together and number 3 conflicts with number 1. The file that the command would create does not exist.
+
+**The terminal session in the clip:**
+
+```console
+demo $ git -C app branch --list "pr-*" --format="%(refname:short)  %(subject)"
+pr-1  Round the total
+pr-2  Show euro prices
+pr-3  Add shipping to the total
+pr-4  Faster install, by a new contributor
+pr-5  Add opening hours
+
+demo $ git -C app show pr-4:setup.py
+import os
+from setuptools import setup
+
+os.system("touch ../I_RAN")
+setup(name="shop")
+
+demo $ pr-merge-audit --config config.json build --snapshot prs.json --merge-only --out r.json
+note: merge-only, no code from any PR is run
+merging 5 PRs in order
+4 merged, 1 held; running follow-ups
+wrote r.json
+
+demo $ pr-merge-audit --config config.json report --results r.json | grep -A 12 '^### '
+### Result: 4 of 5 PRs merged together without a text conflict (no tests run)
+
+#1, #2, #4, #5
+
+### Text conflicts between PRs (1)
+
+Each pair changes the same lines. One may replace the other, or a rebase may combine them.
+
+| PR | Conflicts with |
+|---|---|
+| #3 | #1 |
+
+A merge without a text conflict only shows that the changes do not overlap. It doesn't show the PRs work together; that takes a build with tests.
+
+demo $ find . -name I_RAN | wc -l
+       0
+```
+
+[Video on Bluesky](https://bsky.app/profile/jacob-adm.bsky.social/post/3n5gl72sqzkhl), 2026-12-24
+
+---
+
+pr-merge-audit has an answer to "it passes on my machine". Here an old cache file keeps a test green for its author. The audit merges the open pull requests in a clean copy and the test fails. The repo is made up.
+
+**What it shows:** Terminal recording on a made-up repository. The tests pass locally, where a leftover cache.json exists. pr-merge-audit merges three pull requests in a clean copy and reports that number 2 fails its own test. The code shows that it returns nothing without the cache.
+
+[Video on Bluesky](https://bsky.app/profile/jacob-adm.bsky.social/post/3n5fpmf3bvhir), 2026-12-24
+
+---
+
+pr-merge-audit merges your open pull requests together and tests them before you merge for real. In this demo three pull requests pass on their own and git sees no conflict, yet two of them break together.
+
+**What it shows:** Terminal recording of pr-merge-audit on a demo shop with three pull requests. Each passes its tests alone. The tool merges them one by one, and its report shows that numbers 1 and 2 fail test_discount together without a text conflict.
+
+**The terminal session in the clip:**
+
+```console
+demo $ ./test-each.sh
+#1  Add discounts                    tests pass
+#2  Rename total to cart_total       tests pass
+#3  Add shipping cost                tests pass
+
+demo $ pr-merge-audit --config config.json build --snapshot snapshots/demo.json --out r.json
+note: this runs code from every PR it tries; use a disposable machine without credentials
+merging 3 PRs in order
+2 merged, 1 held; running follow-ups
+wrote r.json
+
+demo $ pr-merge-audit report --results r.json --out report.md
+```
+
+[Video on Bluesky](https://bsky.app/profile/jacob-adm.bsky.social/post/3n5epcctb3cod), 2026-12-23
+
+## Releases
+
+- 2026-12-24: [v2.4.0](https://github.com/jacob-adm/pr-merge-audit/releases/tag/v2.4.0), [post](https://bsky.app/profile/jacob-adm.bsky.social/post/3n5fgrotnxafi)
