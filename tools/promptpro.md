@@ -8,6 +8,54 @@ In the sessions, `promptpro` is a link to `promptpro-cli`, which comes with the 
 
 ## Demos
 
+PromptPro asks before a prompt touches your files. This one would write to your shell settings. PromptPro names the exact file first. I say no and nothing is written. I wrote the prompt for this demo.
+
+**What it shows:** Screen recording on a Mac, dark theme. Cmd+Shift+Space opens PromptPro's Command Deck over TextEdit. A prompt named Shell helper is chosen with Enter. It contains [TOTEXTFILE="~/.zshrc"], a code that writes a file. PromptPro stops and says "This prompt does more than insert text". It names the file it would write and calls it a hidden, startup or system location, with a box to tick for that exact path and the buttons Cancel and Allow and use. Escape goes back to the list, nothing is inserted and the file is unchanged. The recording uses an empty test home folder. I wrote the prompt for this demo. Once allowed, a prompt is asked about again when it changes. Install PromptPro 1.1.19 for macOS (Apple Silicon) from https://github.com/jacob-adm/promptpro/releases.
+
+[Video on Bluesky](https://bsky.app/profile/jacob-adm.bsky.social/post/3n5j7oegb47td), 2026-12-25
+
+---
+
+PromptPro can tidy a messy list before you use it. Paste it in, clean the spaces, drop the repeats and sort it. Six copied addresses become four. The addresses are made up.
+
+**What it shows:** Screen recording on a Mac, light theme. In PromptPro, More, Text inspector. Paste Clipboard brings in six made-up email addresses with extra spaces, blank lines and two repeats. Clean Spaces trims the spaces and extra blank lines. Dedup Lines drops the repeats. Sort Lines (A-Z) puts them in order, and one empty line stays at the top. Four addresses are left, and Copy Result copies them. The counters go from 109 characters and 10 lines to 68 characters and 5 lines. Each step can be undone. The same page can also strip HTML, prettify JSON and encode a URL. Install PromptPro 1.1.19 for macOS (Apple Silicon) from https://github.com/jacob-adm/promptpro/releases.
+
+[Video on Bluesky](https://bsky.app/profile/jacob-adm.bsky.social/post/3n5j7oefwpdan), 2026-12-25
+
+---
+
+PromptPro can keep what you copy, and you can pause that from the Mac Dock. Here an order line is kept. Then capture is paused, a private address is copied and the Inbox does not have it. The address is made up.
+
+**What it shows:** Screen recording on a Mac, dark theme. A line about an order is copied in TextEdit and shows up in PromptPro's Inbox. Then the menu of the PromptPro icon in the Dock is opened and Pause Clipboard Capture is chosen. The Inbox now says Capture paused. A second line with a made-up private address is copied. The Inbox still holds only the order line. Resume capture in the Inbox, or Resume Clipboard Capture in the Dock menu, starts it again. Capture is off until you turn it on. Apart from pausing, PromptPro does not keep text that looks like a key, a token or a card number, and keeps nothing while an app on its ignored list is in front. Install PromptPro 1.1.19 for macOS (Apple Silicon) from https://github.com/jacob-adm/promptpro/releases.
+
+[Video on Bluesky](https://bsky.app/profile/jacob-adm.bsky.social/post/3n5j7oefl5ohq), 2026-12-25
+
+---
+
+PromptPro sits in the Mac menu bar with your favorite prompts. Click the icon, pick a reply and it goes in where you were typing. Here it answers a mail about a broken plant pot. The customer is made up.
+
+**What it shows:** Screen recording on a Mac, light theme. A reply to a made-up customer is open in TextEdit, with the cursor under "Hi Lea,". A click on the PromptPro icon in the menu bar opens its menu. Favorite prompts lists two saved replies. Choosing one puts the whole reply at the cursor, which says that a new pot was sent today and the broken one can be kept. To add a prompt to this menu, click its star (Mark as favorite) in the app, or run promptpro-cli add reply.txt --category Replies --favorite. PromptPro inserts by pressing Cmd+V for you, so allow it once in System Settings, Privacy & Security, Accessibility. Install PromptPro 1.1.19 for macOS (Apple Silicon) from https://github.com/jacob-adm/promptpro/releases.
+
+[Video on Bluesky](https://bsky.app/profile/jacob-adm.bsky.social/post/3n5j7oef7hwxk), 2026-12-25
+
+---
+
+PromptPro can save a line from a Linux terminal. Select it in Terminator, right-click and it is in your library. A line that holds a key is refused, and a notice says why. The key here is made up.
+
+**What it shows:** Screen recording on Linux, light theme. In Terminator, cat review.txt prints "Read this change as the person paged at 3 am. What could break, and how would I undo it?" The line is selected, then right-click, PromptPro: Save Selection as Prompt. The notice says "Saved selection to PromptPro." Then cat .env shows a made-up API key. The same steps on that line give "Selection not saved: it looks like it contains a secret, such as a key or password." In the app, the category Saved holds the first line only. To set it up, start PromptPro once, then in Terminator open Preferences, Plugins and turn on PromptProSaveSelection. It uses promptpro-cli, which the .deb package installs. With the AppImage, link promptpro-cli into a folder on your PATH. Install PromptPro 1.1.19 for Linux (x86_64) from https://github.com/jacob-adm/promptpro/releases.
+
+[Video on Bluesky](https://bsky.app/profile/jacob-adm.bsky.social/post/3n5j7oeet7fka), 2026-12-25
+
+---
+
+PromptPro can save a good line from a Mac app with a right-click. Here one comes from iTerm2 and one from a web page in the browser. Both land in the same library, ready to use. New in 1.1.19 for Mac apps.
+
+**What it shows:** Screen recording on a Mac, dark theme. In iTerm2, cat tips.txt prints a line, a prompt that asks to explain an error to a customer without jargon. The line is selected, then right-click, Services, PromptPro: Save Selection as Prompt. In a Chromium browser with the PromptPro extension, a sentence on a made-up article is selected, then right-click, PromptPro: Save Selection as Prompt. A notice says it was saved. In the app, the category Saved shows both prompts. PromptPro must be running for the Services item. If the item is missing, turn it on in System Settings, Keyboard, Keyboard Shortcuts, Services, Text. Text that looks like a key or password is not saved. List what you saved with promptpro-cli list --category Saved.
+
+[Video on Bluesky](https://bsky.app/profile/jacob-adm.bsky.social/post/3n5j7oeehwnik), 2026-12-25
+
+---
+
 PromptPro can show which script freezes a page. This made-up order desk ignores typing for seconds after it opens. The DevTools panel measures 4.8 seconds and names the file. An agent fixes it and the wait is gone.
 
 **What it shows:** Screen recording, the wait for the agent is sped up. The order desk is made up. Somebody types a caller's name and it takes seconds until a letter shows. Press F12, open the PromptPro tab and click Reload and watch. It says the page did not respond for 4.8 s, longest script desk.js. Click Save to PromptPro. In the project folder run promptpro use "fix this page" `|` promptpro use "no waiting" `|` claude -p --allowedTools Read,Edit. No waiting is a saved prompt that asks for a small edit with the same results. The script read every order again for every customer. Claude Code groups the orders once. Click Check again. It says Fixed, 4.8 s to 0.0 s, and the name shows as you type. PromptPro installs the command as promptpro-cli. Link it as promptpro to type the short name used here. Install from https://github.com/jacob-adm/promptpro/releases.
