@@ -6,6 +6,14 @@ Install and full documentation: https://github.com/jacob-adm/git-overlap
 
 ## Demos
 
+git-overlap can catch two agents giving the same number to a database change. Both made a file 0002 with a different name, so git merges them without a conflict. A short script from the docs lists both. The clinic is made up.
+
+**What it shows:** Terminal recording with a made-up clinic project. The branch agent/phone adds migrations/0002_add_phone.sql and agent/names adds migrations/0002_split_name.sql. git merge-tree --write-tree agent/phone agent/names finds no conflict. git for-each-ref --format='%(refname:short)' refs/heads/agent/ `|` git footprint main lists the files each branch adds. sh same-number.sh runs that list through a short awk script and prints only the two files that share migrations/0002. The script is in docs/recipes.md of the repository. Renumber one of them before both have run. git footprint comes with the package. Install with pip install git-overlap.
+
+[Video on Bluesky](https://bsky.app/profile/jacob-adm.bsky.social/post/3n5irmus2xjo2), 2026-12-25
+
+---
+
 git-overlap can find the file you started and forgot. Its git footprint command lists what each work folder changes, even files you never committed. In this made-up shop the lost PDF invoice sits in the search folder.
 
 **What it shows:** Terminal recording of a made-up project with one git worktree per branch. A file was started and never committed, so git log --all --oneline -- `'*pdf*'` prints nothing.

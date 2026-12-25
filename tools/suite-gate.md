@@ -6,6 +6,14 @@ Install and full documentation: https://github.com/jacob-adm/suite-gate
 
 ## Demos
 
+suite-gate can check a rule you wrote yourself. This one says no branch may drop a table. It found one but still reported success, and suite-gate points that out. Once fixed, its results read like those of the other tools.
+
+**What it shows:** Terminal recording with a made-up clinic project. no_drop.py looks for DROP TABLE in .sql files and prints the audit-result/1 JSON format the suite shares. python3 no_drop.py `>` mine.json; suite-gate validate mine.json prints result.exit: is 0, must be 1 with 1 finding(s) above info. After "exit": 0 becomes "exit": int(bool(found)) the result is valid. echo agent/tidy `|` git surface --audit-json main `>` surface.json saves the findings of git-surface. One jq line, .findings[] `|` [.severity, .rule, .message] `|` @tsv, then lists both files alike. It shows a dropped table in 002.sql, a new dependency file and a postinstall script. validate checks the format and does not add your rule to the gate. Install with pip install suite-gate git-surface.
+
+[Video on Bluesky](https://bsky.app/profile/jacob-adm.bsky.social/post/3n5irmut6sulr), 2026-12-25
+
+---
+
 suite-gate deserves a fire drill. This script plants harmless copies of three known tricks and checks that the gate stops them. Then someone loosens the rules to unblock a release, and the next drill misses all three.
 
 **What it shows:** Terminal recording on a made-up repository. A script plants an install script, a risky workflow and orders for an AI agent, and suite-gate stops all three. After a commit empties the fail list in the rules, the same drill reports all three as missed.

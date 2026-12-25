@@ -6,6 +6,14 @@ Install and full documentation: https://github.com/jacob-adm/pr-merge-audit
 
 ## Demos
 
+pr-merge-audit can hand you the pull requests that work together as one branch. It merges and tests three. One fails its own test and stays out. The other two are on a new branch, ready to push. The shop is made up.
+
+**What it shows:** Terminal recording with a made-up shop and a saved snapshot of pull requests 11, 12 and 13. pr-merge-audit --config audit/config.json build --snapshot `audit/snapshots/*.json` --emit-branch refs/heads/together --emit-repo . --out audit/result.json prints 2 merged, 1 held. pr-merge-audit report --results audit/result.json says 2 of 3 merged together with every test passing, and that 12 fails its own test test_ten_percent. git log --oneline --first-parent main..together shows the merges of 11 and 13. On that branch python3 -m unittest runs 3 tests, OK. The build runs code from every pull request, so use a disposable machine without credentials. Your own snapshot comes from pr-merge-audit --config CONFIG snapshot. Install with pip install pr-merge-audit.
+
+[Video on Bluesky](https://bsky.app/profile/jacob-adm.bsky.social/post/3n5irmushaiwr), 2026-12-25
+
+---
+
 pr-merge-audit can test how pull requests merge without running any of their code. Useful when one comes from a stranger. In this made-up project two change the same line, and a command in a setup file never runs.
 
 **What it shows:** Terminal recording with a made-up project. One of five pull requests has a setup file that runs a command. pr-merge-audit merges them with the merge-only option. Four merge together and number 3 conflicts with number 1. The file that the command would create does not exist.
