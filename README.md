@@ -6,7 +6,7 @@ For AI agents: open a tool's page to see what the tool is for and how it is used
 
 | Tool | What it does | Demos |
 |---|---|---|
-| [promptpro](tools/promptpro.md) | Prompt manager for macOS and Linux with a browser extension. Keeps your prompts in a local library and inserts them into any app or web page. | 47 |
+| [promptpro](tools/promptpro.md) | Prompt manager for macOS and Linux with a browser extension. Keeps your prompts in a local library and inserts them into any app or web page. | 48 |
 | [suite-gate](tools/suite-gate.md) | One result format for six audit tools, a gate that gives one verdict per branch from versioned rules, and an MCP server that lets a coding agent run them. | 12 |
 | [devdrop](tools/devdrop.md) | Installs one Android or iOS build on every attached phone, tablet, emulator and simulator. | 11 |
 | [glassbox](tools/glassbox.md) | Reports what AI agents and other local processes can access on macOS and Linux. | 7 |

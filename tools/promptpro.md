@@ -8,6 +8,14 @@ In the sessions, `promptpro` is a link to `promptpro-cli`, which comes with the 
 
 ## Demos
 
+PromptPro lets you point at what looks wrong on a page. Here a shop was translated and its button label is cut off. The DevTools panel puts the button and its style rules into a prompt. An agent fixes it and the panel checks again.
+
+**What it shows:** Screen recording, the agent's wait is sped up. The shop is made up. The German button shows only In den Waren. Open the PromptPro side panel, press F12, press Ctrl+Shift+C and click the button. In the PromptPro tab click What's wrong here? It lists button.add cuts off its text, 104 px wide, the text needs 155 px, set by .actions .add in shop.css, and a contrast of 4.3 to 1. The prompt holds the button's HTML and its rules. Click Save to PromptPro. In the project folder run promptpro use "fix this page" `|` promptpro use "smallest fix" `|` claude -p --allowedTools Read,Edit. Smallest fix is a saved prompt that asks for the smallest edit. Claude Code changes one rule, width 104px becomes min-height 42px, with a darker green. Reload the page and click Check again. It says Fixed twice, 104 to 155 px wide and contrast 4.3 to 4.6. Needs the PromptPro app, extension and command line, and Claude Code. Install from https://github.com/jacob-adm/promptpro/releases.
+
+[Video on Bluesky](https://bsky.app/profile/jacob-adm.bsky.social/post/3n5iveqoiyhez), 2026-12-25
+
+---
+
 PromptPro gets a light theme everywhere. Click the sun once and the app, the browser extension and the DevTools panel all turn light, even in a dark browser. It works the other way round too. It comes with the next release.
 
 **What it shows:** Screen recording, one cut. The shop is made up. Part 1, dark browser: select a prompt on a page, right-click, choose PromptPro: Save Selection as Prompt. Click the PromptPro icon for the side panel, press F12 and open the PromptPro tab. The sun button in the side panel turns side panel, DevTools tab and app light. The browser stays dark. Part 2, light browser: in the PromptPro tab click Record steps, click Apply code on the page, click Stop recording. It lists GET /api/discount returned 500. Under Put it into one of my prompts choose the saved prompt, then Save to PromptPro. The moon button turns all three dark. The browser stays light. The choice is one setting in the library on your computer. The app looks for a change every 3 seconds while its window is open. If it is minimized it changes when shown. Not in 1.1.18. The shared theme and the light side panel come with the release after it. Install the app and the extension from https://github.com/jacob-adm/promptpro/releases.
