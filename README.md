@@ -15,6 +15,7 @@ For AI agents: open a tool's page to see what the tool is for and how it is used
 | [git-overlap](tools/git-overlap.md) | Git commands that show which branches change the same files and which pairs conflict. | 4 |
 | [trust-path](tools/trust-path.md) | Maps which untrusted text (PR titles, issue bodies, fork code) can reach a secret or a publishing token in GitHub Actions. | 4 |
 | [git-surface](tools/git-surface.md) | A git command that reports which branches change code that runs or is trusted, such as workflows, hooks, install scripts, lockfiles and hidden content. | 3 |
+| [harness-2609](tools/harness-2609.md) | Coding agent harness that implements the design recommendations of arXiv 2609.00006, each traced to a test | 3 |
 | [air-sweep](tools/air-sweep.md) | Lists the aircraft near a point right now, as one command or MCP tool an agent can call. | 3 |
 | [pr-merge-audit](tools/pr-merge-audit.md) | Merge-tests all open pull requests together and reports which combine, conflict or break tests. | 3 |
 | [bug-age](tools/bug-age.md) | Measures how long fixed bugs lived in a git repository from its history alone, with blame-based dating and behavioural sweeps for selected bugs. | 3 |
@@ -22,7 +23,6 @@ For AI agents: open a tool's page to see what the tool is for and how it is used
 | [ai-automation-engineer-workstation](tools/ai-automation-engineer-workstation.md) | Hardened, reproducible dev environment for autonomous coding agents | 1 |
 | [devdrop-agent-testers](tools/devdrop-agent-testers.md) | devdrop and mobile-agent-testers run on the same Android apps, each alone and then together, with every run published | 1 |
 | [local-take](tools/local-take.md) | Makes short video clips with sound from a prompt or a still image, using a model that runs on your Mac. A command and an MCP tool for agents. | 1 |
-| [harness-2609](tools/harness-2609.md) | Coding agent harness that implements the design recommendations of arXiv 2609.00006, each traced to a test | 0 |
 | [rhythm-wheel](tools/rhythm-wheel.md) | See a rhythm as a circle. Turn the rings until eleven dance rhythms fall into place, hear them and see the steps. Works offline. | 1 |
 
 ## How this stays current
