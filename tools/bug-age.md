@@ -6,6 +6,14 @@ Install and full documentation: https://github.com/jacob-adm/bug-age
 
 ## Demos
 
+bug-age can answer questions about old bugs through your AI agent. I asked which bug in the Python library requests lived longest. About 13.9 years, it says, and it also tells you how sure that is.
+
+**What it shows:** Terminal recording. requests.json is a file that bug-age bundle made from an earlier study of the repository. mcp.json registers a server with command bug-age and args mcp --bundles requests=requests.json. Then claude -p "Which bug in requests lived longest before its fix, what brought it in, and how sure is that? Use bug-age only." --mcp-config mcp.json, with the bug-age tools allowed. The answer is an empty netrc entry, fixed in 47914226 after about 13.9 years. The start date is an estimate from line history. Tests confirm at least 915 days. Only 89 of 169 fixes have a suspected origin, so an older bug could be missing. The server only reads. Needs Claude Code or another MCP client. Install with pip install bug-age.
+
+[Video on Bluesky](https://bsky.app/profile/jacob-adm.bsky.social/post/3n5iwg6elbw3m), 2026-12-25
+
+---
+
 bug-age can show which files deserve the slowest review. It estimates from git history how long each bug lived before its fix, and a short script sorts that by file. In this made-up shop, tax bugs typically took 150 days.
 
 **What it shows:** Terminal recording with a made-up project. bug-age finds six bug fixes and estimates when each bug came in. A short script groups them by file. The tax file has three bugs with a typical 150 days until fixed, the mail file one with 60, the cart file two with 6.

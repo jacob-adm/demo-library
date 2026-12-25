@@ -6,6 +6,14 @@ Install and full documentation: https://github.com/jacob-adm/pr-merge-audit
 
 ## Demos
 
+pr-merge-audit can show how the open pull requests of a real project fit together. I ran it on the Python library requests. Of 87, it tried 86 and 38 merged without a conflict. No code from them was run.
+
+**What it shows:** Terminal recording from 24 December 2026, the waits are sped up. config.json is the example config with repo set to psf/requests. pr-merge-audit --config config.json snapshot saves 87 open pull requests against main. pr-merge-audit --config config.json build --merge-only --snapshot `snapshots/*.json` merges 86 in order, with 38 merged and 48 held. pr-merge-audit report --results `results/*.json` --out report.md writes the report. 39 conflict with main, 9 conflict with another pull request, and 1 was not tried. A table names each pair. The count depends on the order, and a merge without a conflict does not mean the code works, because no tests ran. Nothing was sent to GitHub. A GITHUB_TOKEN is optional and raises the rate limit. Install with pip install pr-merge-audit.
+
+[Video on Bluesky](https://bsky.app/profile/jacob-adm.bsky.social/post/3n5iwg6eauwqd), 2026-12-25
+
+---
+
 pr-merge-audit can hand you the pull requests that work together as one branch. It merges and tests three. One fails its own test and stays out. The other two are on a new branch, ready to push. The shop is made up.
 
 **What it shows:** Terminal recording with a made-up shop and a saved snapshot of pull requests 11, 12 and 13. pr-merge-audit --config audit/config.json build --snapshot `audit/snapshots/*.json` --emit-branch refs/heads/together --emit-repo . --out audit/result.json prints 2 merged, 1 held. pr-merge-audit report --results audit/result.json says 2 of 3 merged together with every test passing, and that 12 fails its own test test_ten_percent. git log --oneline --first-parent main..together shows the merges of 11 and 13. On that branch python3 -m unittest runs 3 tests, OK. The build runs code from every pull request, so use a disposable machine without credentials. Your own snapshot comes from pr-merge-audit --config CONFIG snapshot. Install with pip install pr-merge-audit.

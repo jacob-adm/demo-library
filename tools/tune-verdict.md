@@ -6,6 +6,14 @@ Install and full documentation: https://github.com/jacob-adm/tune-verdict
 
 ## Demos
 
+tune-verdict can keep your AI agent honest about training results. Three learning rates scored 90, 87 and 73 percent. The agent rules out only the lowest, because 90 against 87 could be luck. The scores are made up.
+
+**What it shows:** Terminal recording with made-up scores for 200 test items. A jq line shows lr-5e-4 at 90 percent, lr-1e-4 at 87 and lr-1e-5 at 73. mcp.json registers a server with command tune-verdict and args mcp. Then claude -p "Judge the three runs in runs/ with tune-verdict. Which learning rates can I rule out, and is the top one really better than the second?" --mcp-config mcp.json --allowedTools "Glob,mcp__tune-verdict__verdict". It rules out 1e-5. The other two split 24 of 200 items 15 to 9, p = 0.31, so neither is shown to be better. It suggests more test items. To add it for good, run claude mcp add tune-verdict -- tune-verdict mcp. Install with python3 -m pip install git+https://github.com/jacob-adm/tune-verdict.
+
+[Video on Bluesky](https://bsky.app/profile/jacob-adm.bsky.social/post/3n5iwg6fdreo2), 2026-12-25
+
+---
+
 tune-verdict can check that a tuned model still answers the same after you move it. Here a small model that rewrites dates goes from training into LM Studio. All 200 test answers are identical in both places.
 
 **What it shows:** Terminal recording, the waits are sped up. A sweep of six runs is finished. tune-verdict export sweep --eval eval.jsonl --out export --dequantize exports run r4-lr0.0001 to export/model and prints 100.0% for both and identical answers 200 of 200. cp -R export/model ~/.lmstudio/models/my-runs/date-fixer puts it where LM Studio finds it. With the LM Studio server already running, tune-verdict compare sweep --eval eval.jsonl --openai date-fixer asks it the same questions and prints identical answers 200 of 200. A curl request to localhost:1234/v1/chat/completions with the 24th of December, 2026 returns 2026-12-24. Uses the MLX engine on Apple Silicon. In a virtual environment, install with python3 -m pip install "tune-verdict[mlx] @ git+https://github.com/jacob-adm/tune-verdict".

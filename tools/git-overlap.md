@@ -6,6 +6,14 @@ Install and full documentation: https://github.com/jacob-adm/git-overlap
 
 ## Demos
 
+git-overlap can find the agent branches that went stale. Main moved on and two of six no longer merge into it. Three others change the same line, so pick one. Nothing is checked out. The shop is made up.
+
+**What it shows:** Terminal recording with a made-up shop project and six branches. git for-each-ref --format='%(refname:short)' refs/heads/agent/ `|` tee branches.txt lists them. awk '{ print `"main\t"` $0 }' branches.txt `|` git pairmerge `|` awk -F `'\t'` '$3 == "conflict" { print $2 `"\t"` $4 }' prints agent/rounding and agent/tax, both in cart.py. Update those before they can land. git footprint main `<` branches.txt `|` git overlap `|` git pairmerge --onto main shows three pairs in conflict over search.py. git status shows that no tracked file changed. git footprint, git overlap and git pairmerge all come with the package. It finds text conflicts only, so two branches can merge and still break each other. Install with pip install git-overlap.
+
+[Video on Bluesky](https://bsky.app/profile/jacob-adm.bsky.social/post/3n5iwg6exiodf), 2026-12-25
+
+---
+
 git-overlap can catch two agents giving the same number to a database change. Both made a file 0002 with a different name, so git merges them without a conflict. A short script from the docs lists both. The clinic is made up.
 
 **What it shows:** Terminal recording with a made-up clinic project. The branch agent/phone adds migrations/0002_add_phone.sql and agent/names adds migrations/0002_split_name.sql. git merge-tree --write-tree agent/phone agent/names finds no conflict. git for-each-ref --format='%(refname:short)' refs/heads/agent/ `|` git footprint main lists the files each branch adds. sh same-number.sh runs that list through a short awk script and prints only the two files that share migrations/0002. The script is in docs/recipes.md of the repository. Renumber one of them before both have run. git footprint comes with the package. Install with pip install git-overlap.

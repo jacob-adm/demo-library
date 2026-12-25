@@ -8,6 +8,62 @@ In the sessions, `promptpro` is a link to `promptpro-cli`, which comes with the 
 
 ## Demos
 
+PromptPro can show which script freezes a page. This made-up order desk ignores typing for seconds after it opens. The DevTools panel measures 4.8 seconds and names the file. An agent fixes it and the wait is gone.
+
+**What it shows:** Screen recording, the wait for the agent is sped up. The order desk is made up. Somebody types a caller's name and it takes seconds until a letter shows. Press F12, open the PromptPro tab and click Reload and watch. It says the page did not respond for 4.8 s, longest script desk.js. Click Save to PromptPro. In the project folder run promptpro use "fix this page" `|` promptpro use "no waiting" `|` claude -p --allowedTools Read,Edit. No waiting is a saved prompt that asks for a small edit with the same results. The script read every order again for every customer. Claude Code groups the orders once. Click Check again. It says Fixed, 4.8 s to 0.0 s, and the name shows as you type. PromptPro installs the command as promptpro-cli. Link it as promptpro to type the short name used here. Install from https://github.com/jacob-adm/promptpro/releases.
+
+[Video on Bluesky](https://bsky.app/profile/jacob-adm.bsky.social/post/3n5iwg6hvhg5p), 2026-12-25
+
+---
+
+PromptPro can tell you why a page works on your computer but not online. The live page is secure and asks for a script over plain http, so the browser blocks it. An agent changes one line. The shop is made up.
+
+**What it shows:** Screen recording, the wait for the agent is sped up. The shop is made up, and its live site is a stand-in on the same computer. On localhost the booking page shows five days. On the https site it shows none. Press F12, open the PromptPro tab and click What's wrong here? It says calendar.js was not loaded, because a secure page may not load a script over http. Click Save to PromptPro. In the project folder run promptpro use "fix this page" `|` promptpro use "secure page" `|` claude -p --allowedTools Read,Edit. Secure page is a saved prompt. Claude Code changes http to https in one script tag. bash deploy.sh puts it live. Reload and click Check again. It says Gone, and a customer can book Saturday. PromptPro installs the command as promptpro-cli. Link it as promptpro to type the short name used here. Install from https://github.com/jacob-adm/promptpro/releases.
+
+[Video on Bluesky](https://bsky.app/profile/jacob-adm.bsky.social/post/3n5iwg6hj6rzj), 2026-12-25
+
+---
+
+PromptPro can find out why a page forgets what you typed. This made-up page says the draft is saved, but the browser storage is full. The DevTools panel says so, and an agent fixes the page and its false message.
+
+**What it shows:** Screen recording, the wait for the agent is sped up. The page and its notes are made up. Save draft says Draft saved, but after a reload the old note is back. Press F12, open the PromptPro tab and click What's wrong here? It says localStorage is 100% full, with versions as the largest item. Click Save to PromptPro. In the project folder run promptpro use "fix this page" `|` promptpro use "keep my words" `|` claude -p --allowedTools Read,Edit. Keep my words is a saved prompt. Claude Code limits the old versions and reports a failed save as Not saved. This permanently deletes the oldest versions, so read the change first. Reload and click Check again. It says Fixed, 100% to 19% full, and the note stays. PromptPro installs the command as promptpro-cli. Link it as promptpro to type the short name used here. Install from https://github.com/jacob-adm/promptpro/releases.
+
+[Video on Bluesky](https://bsky.app/profile/jacob-adm.bsky.social/post/3n5iwg6h74uhr), 2026-12-25
+
+---
+
+PromptPro can catch a page that jumps while it loads. In this made-up shop a late notice moves the buttons, so a click on Pay hits Cancel. The DevTools panel names what moved and an agent fixes it.
+
+**What it shows:** Screen recording, the wait for the agent is sped up. The shop is made up. A customer aims at Pay, a notice appears above, and the click lands on Cancel order. Press F12, open the PromptPro tab and click Reload and watch. It says the page jumps while it loads, layout shift 0.29, and names the part that moved. Click Save to PromptPro. In the project folder run promptpro use "fix this page" `|` promptpro use "hold still" `|` claude -p --allowedTools Read,Edit. Hold still is a saved prompt that asks to keep a place free for everything that arrives late. Claude Code reserves room for the notice and gives the photo its size. Click Check again. It says Fixed, 0.29 to 0.00, and the same click now pays. PromptPro installs the command as promptpro-cli. Link it as promptpro to type the short name used here. Install from https://github.com/jacob-adm/promptpro/releases.
+
+[Video on Bluesky](https://bsky.app/profile/jacob-adm.bsky.social/post/3n5iwg6gsu2cw), 2026-12-25
+
+---
+
+PromptPro works in the browser before you install the app. The extension keeps your prompts in that browser. When you install the desktop app later, what you saved goes into its library.
+
+**What it shows:** Screen recording, the first start of the app is sped up. The PromptPro side panel in Chrome shows the badge Browser Local, so there is no desktop app yet. Click the plus button, type Turn these points into three friendly sentences for the team page, and click Save Prompt. It says saved in this browser, and that it joins your library once the PromptPro app is reached. Then the desktop app starts. Click the sync button in the side panel. The badge changes to Host Active and the prompt is in the app as well. The panel now shows the prompts of the app. The starter prompts of the extension are not copied into it. Install from https://github.com/jacob-adm/promptpro/releases.
+
+[Video on Bluesky](https://bsky.app/profile/jacob-adm.bsky.social/post/3n5iwg6gh5wje), 2026-12-25
+
+---
+
+PromptPro can let an agent improve a saved prompt, if you allow it. Claude Code rewrites a vague review prompt over MCP. The old version is kept first, and one command brings it back.
+
+**What it shows:** Terminal recording, the wait is sped up. The saved prompt says only Review this code. mcp.json registers a server with command promptpro and args mcp --allow-write. Without --allow-write an agent can only read. claude -p "My saved prompt Review this code gives vague answers. Improve it in PromptPro in at most four short lines." --mcp-config mcp.json, with list_prompts, show_prompt and edit_prompt allowed. Claude Code adds two lines that ask for bugs, worst first, and no style notes. promptpro show "review this" prints the new text. promptpro history "review this" lists version 1, Before an agent changed it. promptpro restore "review this" 1 brings it back. PromptPro installs the command as promptpro-cli. Link it as promptpro to type the short name used here. Install from https://github.com/jacob-adm/promptpro/releases.
+
+[Video on Bluesky](https://bsky.app/profile/jacob-adm.bsky.social/post/3n5iwg6g2vhif), 2026-12-25
+
+---
+
+PromptPro can move your prompts to a new computer. Export them to one file, check what the import would do, then run it. The prompt that was already on the new computer stays. The prompts are made up.
+
+**What it shows:** Terminal recording with two made-up libraries on one computer, standing in for an old and a new laptop. On the old one, promptpro list shows 4 prompts and promptpro export prompts.json writes them to a file. Copy that file to the new computer. There, promptpro list shows 1 prompt. promptpro import prompts.json --dry-run lists 4 that would be added and changes nothing. promptpro import prompts.json adds them, and promptpro list shows all 5. The file is plain text, so treat it like the prompts themselves. PromptPro installs the command as promptpro-cli. Link it as promptpro to type the short name used here. Install from https://github.com/jacob-adm/promptpro/releases.
+
+[Video on Bluesky](https://bsky.app/profile/jacob-adm.bsky.social/post/3n5iwg6fq22q6), 2026-12-25
+
+---
+
 PromptPro can tell you what your security policy broke. A strict policy made the map on this shop's page vanish. The DevTools panel names the two blocked files. An agent allows only those two and the policy stays strict.
 
 **What it shows:** Screen recording, the agent's wait is sped up. The shop and its map service are made up. The page sends a Content-Security-Policy with img-src 'self' and script-src 'self', so the map and the opening hours are missing. Open the PromptPro side panel, press F12, open the PromptPro tab, click Reload and watch and confirm. It lists The page's security policy blocked http://maps.test/mill-lane.svg, rule img-src, and open-now.js, rule script-src-elem. Click Save to PromptPro. In the project folder the Command Deck inserts promptpro use "fix this page" `|` promptpro use "a crack" `|` claude -p --allowedTools Read,Edit. A crack is a saved prompt that says no wildcards, no unsafe-inline, no whole schemes. Claude Code adds each file's full address to its rule in server.mjs. Check again says Fixed twice, blocked to 200. Needs the PromptPro app, extension and command line, and Claude Code. Install from https://github.com/jacob-adm/promptpro/releases.
