@@ -8,6 +8,14 @@ In the sessions, `promptpro` is a link to `promptpro-cli`, which comes with the 
 
 ## Demos
 
+PromptPro can tell you what your security policy broke. A strict policy made the map on this shop's page vanish. The DevTools panel names the two blocked files. An agent allows only those two and the policy stays strict.
+
+**What it shows:** Screen recording, the agent's wait is sped up. The shop and its map service are made up. The page sends a Content-Security-Policy with img-src 'self' and script-src 'self', so the map and the opening hours are missing. Open the PromptPro side panel, press F12, open the PromptPro tab, click Reload and watch and confirm. It lists The page's security policy blocked http://maps.test/mill-lane.svg, rule img-src, and open-now.js, rule script-src-elem. Click Save to PromptPro. In the project folder the Command Deck inserts promptpro use "fix this page" `|` promptpro use "a crack" `|` claude -p --allowedTools Read,Edit. A crack is a saved prompt that says no wildcards, no unsafe-inline, no whole schemes. Claude Code adds each file's full address to its rule in server.mjs. Check again says Fixed twice, blocked to 200. Needs the PromptPro app, extension and command line, and Claude Code. Install from https://github.com/jacob-adm/promptpro/releases.
+
+[Video on Bluesky](https://bsky.app/profile/jacob-adm.bsky.social/post/3n5iwg5gpel3k), 2026-12-25
+
+---
+
 PromptPro lets you point at what looks wrong on a page. Here a shop was translated and its button label is cut off. The DevTools panel puts the button and its style rules into a prompt. An agent fixes it and the panel checks again.
 
 **What it shows:** Screen recording, the agent's wait is sped up. The shop is made up. The German button shows only In den Waren. Open the PromptPro side panel, press F12, press Ctrl+Shift+C and click the button. In the PromptPro tab click What's wrong here? It lists button.add cuts off its text, 104 px wide, the text needs 155 px, set by .actions .add in shop.css, and a contrast of 4.3 to 1. The prompt holds the button's HTML and its rules. Click Save to PromptPro. In the project folder run promptpro use "fix this page" `|` promptpro use "smallest fix" `|` claude -p --allowedTools Read,Edit. Smallest fix is a saved prompt that asks for the smallest edit. Claude Code changes one rule, width 104px becomes min-height 42px, with a darker green. Reload the page and click Check again. It says Fixed twice, 104 to 155 px wide and contrast 4.3 to 4.6. Needs the PromptPro app, extension and command line, and Claude Code. Install from https://github.com/jacob-adm/promptpro/releases.
