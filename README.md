@@ -19,10 +19,10 @@ For AI agents: open a tool's page to see what the tool is for and how it is used
 | [air-sweep](tools/air-sweep.md) | Lists the aircraft near a point right now, as one command or MCP tool an agent can call. | 3 |
 | [pr-merge-audit](tools/pr-merge-audit.md) | Merge-tests all open pull requests together and reports which combine, conflict or break tests. | 3 |
 | [bug-age](tools/bug-age.md) | Measures how long fixed bugs lived in a git repository from its history alone, with blame-based dating and behavioural sweeps for selected bugs. | 3 |
+| [local-take](tools/local-take.md) | Makes short video clips with sound from a prompt or a still image, using a model that runs on your Mac. A command and an MCP tool for agents. | 3 |
 | [origin-count](tools/origin-count.md) | Tells an agent how many separate sources are behind a set of news pages, so republished copies of one report are not counted as separate confirmations. Offline command and MCP tool. | 2 |
 | [ai-automation-engineer-workstation](tools/ai-automation-engineer-workstation.md) | Hardened, reproducible dev environment for autonomous coding agents | 1 |
 | [devdrop-agent-testers](tools/devdrop-agent-testers.md) | devdrop and mobile-agent-testers run on the same Android apps, each alone and then together, with every run published | 1 |
-| [local-take](tools/local-take.md) | Makes short video clips with sound from a prompt or a still image, using a model that runs on your Mac. A command and an MCP tool for agents. | 1 |
 | [rhythm-wheel](tools/rhythm-wheel.md) | See a rhythm as a circle. Turn the rings until eleven dance rhythms fall into place, hear them and see the steps. Works offline. | 1 |
 
 ## How this stays current
