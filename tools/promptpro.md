@@ -8,6 +8,14 @@ In the sessions, `promptpro` is a link to `promptpro-cli`, which comes with the 
 
 ## Demos
 
+PromptPro gets a light theme everywhere. Click the sun once and the app, the browser extension and the DevTools panel all turn light, even in a dark browser. It works the other way round too. It comes with the next release.
+
+**What it shows:** Screen recording, one cut. The shop is made up. Part 1, dark browser: select a prompt on a page, right-click, choose PromptPro: Save Selection as Prompt. Click the PromptPro icon for the side panel, press F12 and open the PromptPro tab. The sun button in the side panel turns side panel, DevTools tab and app light. The browser stays dark. Part 2, light browser: in the PromptPro tab click Record steps, click Apply code on the page, click Stop recording. It lists GET /api/discount returned 500. Under Put it into one of my prompts choose the saved prompt, then Save to PromptPro. The moon button turns all three dark. The browser stays light. The choice is one setting in the library on your computer. The app looks for a change every 3 seconds while its window is open. If it is minimized it changes when shown. Not in 1.1.18. The shared theme and the light side panel come with the release after it. Install the app and the extension from https://github.com/jacob-adm/promptpro/releases.
+
+[Video on Bluesky](https://bsky.app/profile/jacob-adm.bsky.social/post/3n5iv2r3tekz2), 2026-12-25
+
+---
+
 PromptPro can keep a set of prompts for each client. A bakery and a law firm need the same closing notice. You type the dates once, and each gets it in its own voice. Both clients are made up.
 
 **What it shows:** Screen recording of the PromptPro app. Both clients are made up. The waits are sped up.
