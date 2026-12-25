@@ -21,8 +21,8 @@ For AI agents: open a tool's page to see what the tool is for and how it is used
 | [trust-path](tools/trust-path.md) | Maps which untrusted text (PR titles, issue bodies, fork code) can reach a secret or a publishing token in GitHub Actions. | 4 |
 | [git-surface](tools/git-surface.md) | A git command that reports which branches change code that runs or is trusted, such as workflows, hooks, install scripts, lockfiles and hidden content. | 3 |
 | [rhythm-wheel](tools/rhythm-wheel.md) | See a rhythm as a circle. Turn the rings until eleven dance rhythms fall into place, hear them and see the steps. Works offline. | 4 |
+| [lakehouse-receipts](tools/lakehouse-receipts.md) | Checks for Databricks: is a failed run safe to repair, do the tests pass on serverless, and is a deployment exactly what was approved. Leaves a receipt for each check. | 0 |
 | [local-take](tools/local-take.md) | Makes short video clips with sound from a prompt or a still image, using a model that runs on your Mac. A command and an MCP tool for agents. | 3 |
-| [lakehouse-receipts](tools/lakehouse-receipts.md) | Checks Databricks job runs before and after repair, and leaves a receipt for each check. | 0 |
 | [devdrop-agent-testers](tools/devdrop-agent-testers.md) | devdrop and mobile-agent-testers run on the same Android apps, each alone and then together, with every run published | 2 |
 | [origin-count](tools/origin-count.md) | Tells an agent how many separate sources are behind a set of news pages, so republished copies of one report are not counted as separate confirmations. Offline command and MCP tool. | 2 |
 
