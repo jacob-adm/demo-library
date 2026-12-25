@@ -6,6 +6,14 @@ Install and full documentation: https://github.com/jacob-adm/devdrop
 
 ## Demos
 
+devdrop can test the bundle you would send to Google Play. It starts the emulator, builds and signs the APK for that phone, opens the app and keeps its log and a picture. Then it switches the phone off. The app is made up.
+
+**What it shows:** Terminal recording, the waits are sped up. The Notes app is made up. devdrop devices --all --to android shows the emulator pixel_test, shutdown. devdrop boot --to pixel_test starts it. devdrop inspect notes.aab shows com.example.notes, version 2.0, target SDK 34, signing at install with bundletool. devdrop install notes.aab --to pixel_test --launch --logs logs --screenshot shots --ks upload.jks --ks-alias demo prints 1 ok and the paths of the log and the screenshot, which shows Notes 2.0. The log says opened, 0 notes on this phone. devdrop shutdown --to pixel_test switches it off. The keystore password was set beforehand. Needs the Android SDK and bundletool. Install from a clone of https://github.com/jacob-adm/devdrop with python3 -m pip install .
+
+[Video on Bluesky](https://bsky.app/profile/jacob-adm.bsky.social/post/3n5iq4szjfdsw), 2026-12-25
+
+---
+
 devdrop can turn your test phones into a build step. It opens the app on each phone and writes a JUnit report that build servers can read. This made-up app crashes on Android 15 and 17, so the step fails. The fix passes.
 
 **What it shows:** Terminal recording with a made-up app on three emulators. A short script runs devdrop. The app starts on Android 6 and crashes on 15 and 17, and the exit code is 1. The JUnit file lists one test per phone with two failures. A fixed version passes on all three.

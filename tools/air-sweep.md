@@ -6,6 +6,14 @@ Install and full documentation: https://github.com/jacob-adm/air-sweep
 
 ## Demos
 
+air-sweep can tell you where the planes overhead come from. It adds the route a public database lists for each callsign. As JSON it answers which ones are listed for Atlanta. A listed route can be out of date.
+
+**What it shows:** Terminal recording with live data near Atlanta airport. air-sweep --airborne --radius 40 --limit 6 33.64 -84.43 lists six aircraft with callsign, km, bearing, feet, knots, type and route, and no route yet. The same command with --routes 6 adds routes such as JFK-ATL for JBU419. Some low aircraft are listed for other cities, so do not take a listed route as certain. Then air-sweep --json --airborne --radius 60 --limit 40 --routes 20 33.64 -84.43 `>` sky.json saves the sweep, and jq -r '.aircraft[] `|` select(.route.to.iata == "ATL") `|` [.callsign, .route.from.name, `"\(.distance_km)` km away"] `|` @tsv' sky.json prints four flights, from John F Kennedy, Palm Beach, Incheon and Newark. No key and no account. Install with pip install git+https://github.com/jacob-adm/air-sweep.
+
+[Video on Bluesky](https://bsky.app/profile/jacob-adm.bsky.social/post/3n5iq4sz7fie2), 2026-12-25
+
+---
+
 air-sweep lets your AI assistant look at the sky. Ask what just flew over London Heathrow, or who lands next, and it looks up live positions before it answers. Here Claude also says which flights have no known route.
 
 **What it shows:** Terminal recording. One line of setup connects air-sweep to Claude. Asked what just flew over Heathrow, it calls the tool and names an arriving Airbus and flights to Barbados and Mumbai. Asked who lands next, it names the same Airbus and says no route is listed.
