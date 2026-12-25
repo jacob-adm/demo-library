@@ -6,6 +6,14 @@ Install and full documentation: https://github.com/jacob-adm/tune-verdict
 
 ## Demos
 
+tune-verdict can check that a tuned model still answers the same after you move it. Here a small model that rewrites dates goes from training into LM Studio. All 200 test answers are identical in both places.
+
+**What it shows:** Terminal recording, the waits are sped up. A sweep of six runs is finished. tune-verdict export sweep --eval eval.jsonl --out export --dequantize exports run r4-lr0.0001 to export/model and prints 100.0% for both and identical answers 200 of 200. cp -R export/model ~/.lmstudio/models/my-runs/date-fixer puts it where LM Studio finds it. With the LM Studio server already running, tune-verdict compare sweep --eval eval.jsonl --openai date-fixer asks it the same questions and prints identical answers 200 of 200. A curl request to localhost:1234/v1/chat/completions with the 24th of December, 2026 returns 2026-12-24. Uses the MLX engine on Apple Silicon. In a virtual environment, install with python3 -m pip install "tune-verdict[mlx] @ git+https://github.com/jacob-adm/tune-verdict".
+
+[Video on Bluesky](https://bsky.app/profile/jacob-adm.bsky.social/post/3n5iqebp2rzxw), 2026-12-25
+
+---
+
 tune-verdict can check if a cheaper model is good enough. In this made-up support bot it ties with the big one over 500 questions. Look at each topic and refunds drop from 88 to 71 percent. The other topics show no loss.
 
 **What it shows:** Terminal recording with made-up scores. A small model at a tenth of the cost ties with a big one over 500 questions, 84 against 87 percent, and is recommended. Split by topic, login and shipping are ties, but on refunds the small model is clearly worse.
