@@ -10,6 +10,44 @@ pr-merge-audit can show how the open pull requests of a real project fit togethe
 
 **What it shows:** Terminal recording from 24 December 2026, the waits are sped up. config.json is the example config with repo set to psf/requests. pr-merge-audit --config config.json snapshot saves 87 open pull requests against main. pr-merge-audit --config config.json build --merge-only --snapshot `snapshots/*.json` merges 86 in order, with 38 merged and 48 held. pr-merge-audit report --results `results/*.json` --out report.md writes the report. 39 conflict with main, 9 conflict with another pull request, and 1 was not tried. A table names each pair. The count depends on the order, and a merge without a conflict does not mean the code works, because no tests ran. Nothing was sent to GitHub. A GITHUB_TOKEN is optional and raises the rate limit. Install with pip install pr-merge-audit.
 
+**The terminal session in the clip:**
+
+```console
+requests $ head -5 config.json
+{
+ "repo": "psf/requests",
+ "remote": "https://github.com/psf/requests.git",
+ "api": "https://api.github.com",
+ "base": "main",
+requests $ pr-merge-audit --config config.json snapshot
+snapshots/2026-12-24.json: 87 open PRs against main 76dfda3
+requests $ pr-merge-audit --config config.json build --merge-only --snapshot snapshots/*.json
+note: merge-only, no code from any PR is run
+merging 86 PRs in order
+38 merged, 48 held; running follow-ups
+wrote results/2026-12-24.json
+requests $ pr-merge-audit report --results results/*.json --out report.md
+requests $ grep -E '^###' report.md
+### Result: 38 of 86 PRs merged together without a text conflict (no tests run)
+### Conflict with `main` (39)
+### Text conflicts between PRs (9)
+### Not tried (1 of 87 open PRs)
+requests $ grep -A 12 '^| PR' report.md
+| PR | Conflicts with |
+|---|---|
+| #6675 | #5953 |
+| #6864 | #5776 |
+| #7068 | #5953, #7065 |
+| #7133 | #5776 |
+| #7151 | #7000, #7201 |
+| #7194 | #5953 |
+| #7297 | #7102 |
+| #7407 | #7289 |
+| #7446 | #7439 |
+
+### Not tried (1 of 87 open PRs)
+```
+
 [Video on Bluesky](https://bsky.app/profile/jacob-adm.bsky.social/post/3n5iwg6eauwqd), 2026-12-25
 
 ---
@@ -17,6 +55,40 @@ pr-merge-audit can show how the open pull requests of a real project fit togethe
 pr-merge-audit can hand you the pull requests that work together as one branch. It merges and tests three. One fails its own test and stays out. The other two are on a new branch, ready to push. The shop is made up.
 
 **What it shows:** Terminal recording with a made-up shop and a saved snapshot of pull requests 11, 12 and 13. pr-merge-audit --config audit/config.json build --snapshot `audit/snapshots/*.json` --emit-branch refs/heads/together --emit-repo . --out audit/result.json prints 2 merged, 1 held. pr-merge-audit report --results audit/result.json says 2 of 3 merged together with every test passing, and that 12 fails its own test test_ten_percent. git log --oneline --first-parent main..together shows the merges of 11 and 13. On that branch python3 -m unittest runs 3 tests, OK. The build runs code from every pull request, so use a disposable machine without credentials. Your own snapshot comes from pr-merge-audit --config CONFIG snapshot. Install with pip install pr-merge-audit.
+
+**The terminal session in the clip:**
+
+```console
+shop $ jq -r '.prs[] | "#\(.number) \(.title)"' audit/snapshots/*.json
+#11 Add shipping cost
+#12 Add a discount
+#13 Add gift wrap
+shop $ pr-merge-audit --config audit/config.json build --snapshot audit/snapshots/*.json --emit-branch refs/heads/together --emit-repo . --out audit/result.json
+note: this runs code from every PR it tries; use a disposable machine without credentials
+merging 3 PRs in order
+2 merged, 1 held; running follow-ups
+wrote audit/result.json
+created refs/heads/together at cee7b1b in ~/shop/.git
+shop $ pr-merge-audit report --results audit/result.json | grep -A 6 '^### '
+### Result: 2 of 3 PRs merged together with every test passing
+
+#11, #13
+
+### Other
+
+- **Fails its own tests on `main`:** #12 (`test_ten_percent`).
+
+**Test-suite runs:** 7 in total: 5 for the sequential build, 0 for swap tests, 2 for culprit searches and 0 for probes. The sequential build runs one at a time; the rest ran on 4 parallel workers. Running time scales with the time one test-suite run takes on the machine used.
+
+**Serial landing (estimate):** landing the N = 3 PRs tried here one at a time, re-testing every PR still open after each landing, would take N(N+1)/2 = 6 full test-suite runs, against the 7 this build counted. The `estimate` command converts these counts to hours using a build's measured run times.
+shop $ git log --oneline --first-parent main..together
+cee7b1b (together) merge #13
+e71dedf merge #11
+shop $ git switch -q together && python3 -m unittest 2>&1 | tail -3
+Ran 3 tests in 0.000s
+
+OK
+```
 
 [Video on Bluesky](https://bsky.app/profile/jacob-adm.bsky.social/post/3n5irmushaiwr), 2026-12-25
 

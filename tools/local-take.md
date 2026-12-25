@@ -10,6 +10,31 @@ local-take refuses to start a video clip when your Mac is short of memory. It ne
 
 **What it shows:** Terminal recording. local-take check prints disk_free 23.2 GB, memory_available 15.1 GB, swap_used 13.0 GB and "16.0 GB of available memory is needed to start and there is 15.1 GB", exit 1. local-take make "A narrow winter garden behind a brick house, light rain, still camera." prints state refused with the same reason, exit 2, and starts nothing. local-take --json check `|` jq "{exit, errors}" prints exit 1 and the reason as a message in errors. An agent should report a refusal and leave closing programs to the user. The next step is to close a large program and run local-take check again. Exit 0 means a clip can start. Install with pip install git+https://github.com/jacob-adm/local-take, then local-take setup, which shows the model license first and downloads 45 GB.
 
+**The terminal session in the clip:**
+
+```console
+film $ local-take check; echo "exit $?"
+disk_free	23.2 GB
+memory_available	15.1 GB
+swap_used	13.0 GB
+local-take: 16.0 GB of available memory is needed to start and there is 15.1 GB
+exit 1
+film $ local-take make "A narrow winter garden behind a brick house, light rain, still camera."; echo "exit $?"
+id	20261225-010211-f715
+state	refused
+local-take: 16.0 GB of available memory is needed to start and there is 15.0 GB
+exit 2
+film $ local-take --json check | jq "{exit, errors}"
+{
+  "exit": 1,
+  "errors": [
+    {
+      "message": "16.0 GB of available memory is needed to start and there is 14.6 GB"
+    }
+  ]
+}
+```
+
 [Video on Bluesky](https://bsky.app/profile/jacob-adm.bsky.social/post/3n5io2io3vkx7), 2026-12-25
 
 ---

@@ -10,6 +10,31 @@ air-sweep can tell you where the planes overhead come from. It adds the route a 
 
 **What it shows:** Terminal recording with live data near Atlanta airport. air-sweep --airborne --radius 40 --limit 6 33.64 -84.43 lists six aircraft with callsign, km, bearing, feet, knots, type and route, and no route yet. The same command with --routes 6 adds routes such as JFK-ATL for JBU419. Some low aircraft are listed for other cities, so do not take a listed route as certain. Then air-sweep --json --airborne --radius 60 --limit 40 --routes 20 33.64 -84.43 `>` sky.json saves the sweep, and jq -r '.aircraft[] `|` select(.route.to.iata == "ATL") `|` [.callsign, .route.from.name, `"\(.distance_km)` km away"] `|` @tsv' sky.json prints four flights, from John F Kennedy, Palm Beach, Incheon and Newark. No key and no account. Install with pip install git+https://github.com/jacob-adm/air-sweep.
 
+**The terminal session in the clip:**
+
+```console
+evening $ air-sweep --airborne --radius 40 --limit 6 33.64 -84.43
+DAL678	0.9	NW 325	1625	163	B752	-
+EDV5282	1.9	W 249	2100	150	CRJ9	-
+DAL1053	2.8	E 108	1275	129	A321	-
+JBU419	3.6	E 73	1275	130	BCS3	-
+UAL2733	7.9	N 339	36000	375	B738	-
+DAL1002	8.2	E 96	2250	126	B738	-
+evening $ air-sweep --airborne --radius 40 --limit 6 --routes 6 33.64 -84.43
+DAL678	1.3	NW 306	2000	161	B752	LAX-JFK
+EDV5282	2.4	W 251	2375	149	CRJ9	MDW-DTW
+DAL1053	2.5	E 111	1200	129	A321	DEN-CVG
+JBU419	3.2	E 71	1200	132	BCS3	JFK-ATL
+UAL2733	6.8	N 338	36000	375	B738	VCV-SFO
+DAL1002	7.8	E 97	2200	127	B738	ATL-ELP
+evening $ air-sweep --json --airborne --radius 60 --limit 40 --routes 20 33.64 -84.43 > sky.json
+evening $ jq -r '.aircraft[] | select(.route.to.iata == "ATL") | [.callsign, .route.from.name, "\(.distance_km) km away"] | @tsv' sky.json
+JBU419	John F Kennedy International Airport	2.5 km away
+DAL1173	Palm Beach International Airport	13.4 km away
+DAL26	Incheon International Airport	17.1 km away
+DAL2123	Newark Liberty International Airport	25.3 km away
+```
+
 [Video on Bluesky](https://bsky.app/profile/jacob-adm.bsky.social/post/3n5iq4sz7fie2), 2026-12-25
 
 ---

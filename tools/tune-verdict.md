@@ -10,6 +10,23 @@ tune-verdict can keep your AI agent honest about training results. Three learnin
 
 **What it shows:** Terminal recording with made-up scores for 200 test items. A jq line shows lr-5e-4 at 90 percent, lr-1e-4 at 87 and lr-1e-5 at 73. mcp.json registers a server with command tune-verdict and args mcp. Then claude -p "Judge the three runs in runs/ with tune-verdict. Which learning rates can I rule out, and is the top one really better than the second?" --mcp-config mcp.json --allowedTools "Glob,mcp__tune-verdict__verdict". It rules out 1e-5. The other two split 24 of 200 items 15 to 9, p = 0.31, so neither is shown to be better. It suggests more test items. To add it for good, run claude mcp add tune-verdict -- tune-verdict mcp. Install with python3 -m pip install git+https://github.com/jacob-adm/tune-verdict.
 
+**The terminal session in the clip:**
+
+```console
+tuning $ for f in runs/*.json; do jq -r '"\(.run)  \([.scores[]] | add / 2) percent"' $f; done
+lr-1e-4  87 percent
+lr-1e-5  73 percent
+lr-5e-4  90 percent
+tuning $ cat mcp.json
+{"mcpServers": {"tune-verdict":
+  {"command": "tune-verdict", "args": ["mcp"]}}}
+tuning $ claude -p "Judge the three runs in runs/ with tune-verdict. Which learning rates can I rule out, and is the top one really better than the second? Plain text, at most four short lines." --mcp-config mcp.json --allowedTools "Glob,mcp__tune-verdict__verdict"
+Rule out only 1e-5: it scores 73.0% against 90.0% for 5e-4, far beyond the noise (p ≈ 5e-9).
+No, 5e-4 (90.0%) isn't shown to be better than 1e-4 (87.0%): they split 24 of 200 items 15 to 9, p = 0.31.
+5e-4 is a reasonable default for now, but keep 1e-4 in play.
+To separate them, use more eval items; extra seeds would also show whether the gap holds across training runs.
+```
+
 [Video on Bluesky](https://bsky.app/profile/jacob-adm.bsky.social/post/3n5iwg6fdreo2), 2026-12-25
 
 ---
@@ -17,6 +34,31 @@ tune-verdict can keep your AI agent honest about training results. Three learnin
 tune-verdict can check that a tuned model still answers the same after you move it. Here a small model that rewrites dates goes from training into LM Studio. All 200 test answers are identical in both places.
 
 **What it shows:** Terminal recording, the waits are sped up. A sweep of six runs is finished. tune-verdict export sweep --eval eval.jsonl --out export --dequantize exports run r4-lr0.0001 to export/model and prints 100.0% for both and identical answers 200 of 200. cp -R export/model ~/.lmstudio/models/my-runs/date-fixer puts it where LM Studio finds it. With the LM Studio server already running, tune-verdict compare sweep --eval eval.jsonl --openai date-fixer asks it the same questions and prints identical answers 200 of 200. A curl request to localhost:1234/v1/chat/completions with the 24th of December, 2026 returns 2026-12-24. Uses the MLX engine on Apple Silicon. In a virtual environment, install with python3 -m pip install "tune-verdict[mlx] @ git+https://github.com/jacob-adm/tune-verdict".
+
+**The terminal session in the clip:**
+
+```console
+dates $ jq -r '.runs[] | "\(.run)  \(.score * 100) percent"' sweep/sweep.json
+r4-lr1e-05  99 percent
+r4-lr0.0001  100 percent
+r4-lr0.001  100 percent
+r16-lr1e-05  100 percent
+r16-lr0.0001  100 percent
+r16-lr0.001  0 percent
+dates $ tune-verdict export sweep --eval eval.jsonl --out export --dequantize
+Exported r4-lr0.0001 (mlx) to export/model
+Score on 200 items: run 100.0%, export 100.0%. Identical answers: 200 of 200.
+Better in the run on 0 items, in the export on 0; exact McNemar p = 1.
+The export answers like the run: no difference beyond the noise.
+dates $ cp -R export/model ~/.lmstudio/models/my-runs/date-fixer
+dates $ tune-verdict compare sweep --eval eval.jsonl --openai date-fixer
+Compared r4-lr0.0001 with date-fixer on the OpenAI-compatible server at http://127.0.0.1:1234/v1 (mlx, bf16).
+Score on 200 items: run 100.0%, the server 100.0%. Identical answers: 200 of 200.
+Better in the run on 0 items, in the server's copy on 0; exact McNemar p = 1.
+The server's copy answers like the run: no difference beyond the noise.
+dates $ curl -s localhost:1234/v1/chat/completions -H 'content-type: application/json' -d '{"model": "date-fixer", "temperature": 0, "messages": [{"role": "user", "content": "Write this date as YYYY-MM-DD. Reply with the date only.\nDate: the 24th of December, 2026"}]}' | jq -r '.choices[0].message.content'
+2026-12-24
+```
 
 [Video on Bluesky](https://bsky.app/profile/jacob-adm.bsky.social/post/3n5iqebp2rzxw), 2026-12-25
 

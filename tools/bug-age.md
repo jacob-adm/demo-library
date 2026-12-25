@@ -10,6 +10,21 @@ bug-age can answer questions about old bugs through your AI agent. I asked which
 
 **What it shows:** Terminal recording. requests.json is a file that bug-age bundle made from an earlier study of the repository. mcp.json registers a server with command bug-age and args mcp --bundles requests=requests.json. Then claude -p "Which bug in requests lived longest before its fix, what brought it in, and how sure is that? Use bug-age only." --mcp-config mcp.json, with the bug-age tools allowed. The answer is an empty netrc entry, fixed in 47914226 after about 13.9 years. The start date is an estimate from line history. Tests confirm at least 915 days. Only 89 of 169 fixes have a suspected origin, so an older bug could be missing. The server only reads. Needs Claude Code or another MCP client. Install with pip install bug-age.
 
+**The terminal session in the clip:**
+
+```console
+bugs $ du -h requests.json
+148K	requests.json
+bugs $ cat mcp.json
+{"mcpServers": {"bug-age": {"command": "bug-age",
+  "args": ["mcp", "--bundles", "requests=requests.json"]}}}
+bugs $ claude -p "Which bug in requests lived longest before its fix, what brought it in, and how sure is that? Use bug-age only. Plain text, at most four short lines." --mcp-config mcp.json --allowedTools "mcp__bug-age__list_targets,mcp__bug-age__get_summary,mcp__bug-age__get_coverage,mcp__bug-age__search_fixes,mcp__bug-age__get_fix"
+Longest on record: the empty netrc entry bug, fixed in 47914226 (2026-02-12, #7205) after about 13.9 years (5,067 days).
+Likely origin: 171b370b, "app engine #498" (2012-03-31), the last commit to touch the line the fix changed.
+Not certain: that is line-blame only. Tests confirm the bug back to cb7fcd7e (2023-08-12, at least 915 days); older sampled commits couldn't be tested.
+The ranking is also tentative: only 89 of 169 catalogued fixes have a suspected origin, so an older bug could be missing.
+```
+
 [Video on Bluesky](https://bsky.app/profile/jacob-adm.bsky.social/post/3n5iwg6elbw3m), 2026-12-25
 
 ---

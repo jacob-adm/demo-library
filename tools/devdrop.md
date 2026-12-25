@@ -10,6 +10,33 @@ devdrop can test the bundle you would send to Google Play. It starts the emulato
 
 **What it shows:** Terminal recording, the waits are sped up. The Notes app is made up. devdrop devices --all --to android shows the emulator pixel_test, shutdown. devdrop boot --to pixel_test starts it. devdrop inspect notes.aab shows com.example.notes, version 2.0, target SDK 34, signing at install with bundletool. devdrop install notes.aab --to pixel_test --launch --logs logs --screenshot shots --ks upload.jks --ks-alias demo prints 1 ok and the paths of the log and the screenshot, which shows Notes 2.0. The log says opened, 0 notes on this phone. devdrop shutdown --to pixel_test switches it off. The keystore password was set beforehand. Needs the Android SDK and bundletool. Install from a clone of https://github.com/jacob-adm/devdrop with python3 -m pip install .
 
+**The terminal session in the clip:**
+
+```console
+notes $ devdrop devices --all --to android
+ID          NAME        PLATFORM  KIND      MAKER  MODEL  OS        STATE
+pixel_test  pixel_test  android   emulator                (API 35)  shutdown
+notes $ devdrop boot --to pixel_test
+ok       pixel_test pixel_test  boot: running as emulator-5554  (4.1s)
+1 ok, 0 skipped, 0 failed
+notes $ devdrop inspect notes.aab | grep -E "^(type|id|version|target|signing)"
+type:        aab
+id:          com.example.notes
+version:     2.0
+target_sdk:  34
+signing:     at install (bundletool)
+notes $ devdrop install notes.aab --to pixel_test --launch --logs logs --screenshot shots --ks upload.jks --ks-alias demo
+ok       emulator-5554 pixel_test  launch  (7.9s)
+         log: logs/emulator-5554.log
+         screenshot: shots/emulator-5554.png
+1 ok, 0 skipped, 0 failed
+notes $ grep -h ' I Notes ' logs/*.log | cut -c7-15,33-
+19:31:32. Notes   : opened, 0 notes on this phone
+notes $ devdrop shutdown --to pixel_test
+ok       emulator-5554 pixel_test  shutdown  (4.1s)
+1 ok, 0 skipped, 0 failed
+```
+
 [Video on Bluesky](https://bsky.app/profile/jacob-adm.bsky.social/post/3n5iq4szjfdsw), 2026-12-25
 
 ---

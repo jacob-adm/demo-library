@@ -10,6 +10,26 @@ git-overlap can find the agent branches that went stale. Main moved on and two o
 
 **What it shows:** Terminal recording with a made-up shop project and six branches. git for-each-ref --format='%(refname:short)' refs/heads/agent/ `|` tee branches.txt lists them. awk '{ print `"main\t"` $0 }' branches.txt `|` git pairmerge `|` awk -F `'\t'` '$3 == "conflict" { print $2 `"\t"` $4 }' prints agent/rounding and agent/tax, both in cart.py. Update those before they can land. git footprint main `<` branches.txt `|` git overlap `|` git pairmerge --onto main shows three pairs in conflict over search.py. git status shows that no tracked file changed. git footprint, git overlap and git pairmerge all come with the package. It finds text conflicts only, so two branches can merge and still break each other. Install with pip install git-overlap.
 
+**The terminal session in the clip:**
+
+```console
+shop $ git for-each-ref --format='%(refname:short)' refs/heads/agent/ | tee branches.txt
+agent/export
+agent/mail
+agent/rounding
+agent/search
+agent/tax
+agent/tidy
+shop $ awk '{ print "main\t" $0 }' branches.txt | git pairmerge | awk -F '\t' '$3 == "conflict" { print $2 "\t" $4 }'
+agent/rounding	cart.py
+agent/tax	cart.py
+shop $ git footprint main < branches.txt | git overlap | git pairmerge --onto main | awk -F '\t' '$3 == "conflict" { print $4 }' | sort | uniq -c
+   3 search.py
+shop $ git status --short --branch
+## main
+?? branches.txt
+```
+
 [Video on Bluesky](https://bsky.app/profile/jacob-adm.bsky.social/post/3n5iwg6exiodf), 2026-12-25
 
 ---
@@ -17,6 +37,23 @@ git-overlap can find the agent branches that went stale. Main moved on and two o
 git-overlap can catch two agents giving the same number to a database change. Both made a file 0002 with a different name, so git merges them without a conflict. A short script from the docs lists both. The clinic is made up.
 
 **What it shows:** Terminal recording with a made-up clinic project. The branch agent/phone adds migrations/0002_add_phone.sql and agent/names adds migrations/0002_split_name.sql. git merge-tree --write-tree agent/phone agent/names finds no conflict. git for-each-ref --format='%(refname:short)' refs/heads/agent/ `|` git footprint main lists the files each branch adds. sh same-number.sh runs that list through a short awk script and prints only the two files that share migrations/0002. The script is in docs/recipes.md of the repository. Renumber one of them before both have run. git footprint comes with the package. Install with pip install git-overlap.
+
+**The terminal session in the clip:**
+
+```console
+clinic $ for b in phone names; do git diff --stat=60 main...agent/$b | head -1; done
+ migrations/0002_add_phone.sql | 1 +
+ migrations/0002_split_name.sql | 1 +
+clinic $ git merge-tree --write-tree agent/phone agent/names > /dev/null && echo no conflict
+no conflict
+clinic $ git for-each-ref --format='%(refname:short)' refs/heads/agent/ | git footprint main
+agent/front	A	front.txt
+agent/names	A	migrations/0002_split_name.sql
+agent/phone	A	migrations/0002_add_phone.sql
+clinic $ sh same-number.sh
+migrations/0002	agent/names	migrations/0002_split_name.sql
+migrations/0002	agent/phone	migrations/0002_add_phone.sql
+```
 
 [Video on Bluesky](https://bsky.app/profile/jacob-adm.bsky.social/post/3n5irmus2xjo2), 2026-12-25
 

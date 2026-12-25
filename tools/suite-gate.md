@@ -10,6 +10,27 @@ suite-gate can check a rule you wrote yourself. This one says no branch may drop
 
 **What it shows:** Terminal recording with a made-up clinic project. no_drop.py looks for DROP TABLE in .sql files and prints the audit-result/1 JSON format the suite shares. python3 no_drop.py `>` mine.json; suite-gate validate mine.json prints result.exit: is 0, must be 1 with 1 finding(s) above info. After "exit": 0 becomes "exit": int(bool(found)) the result is valid. echo agent/tidy `|` git surface --audit-json main `>` surface.json saves the findings of git-surface. One jq line, .findings[] `|` [.severity, .rule, .message] `|` @tsv, then lists both files alike. It shows a dropped table in 002.sql, a new dependency file and a postinstall script. validate checks the format and does not add your rule to the gate. Install with pip install suite-gate git-surface.
 
+**The terminal session in the clip:**
+
+```console
+clinic $ tail -5 no_drop.py
+found = [(f, n) for f in sorted(pathlib.Path(".").glob("*.sql")) for n, line in enumerate(open(f), 1) if "DROP TABLE" in line]
+print(json.dumps({"format": "audit-result/1", "tool": {"name": "no-drop", "version": "1.0"},
+  "target": {"kind": "repository", "name": "clinic"}, "exit": 0, "errors": [],
+  "findings": [{"rule": "no-drop.table", "severity": "high", "message": f"{f} drops a table",
+                "evidence": {"path": str(f), "line": n}, "record": {}} for f, n in found]}))
+clinic $ python3 no_drop.py > mine.json; suite-gate validate mine.json
+result.exit: is 0, must be 1 with 1 finding(s) above info
+clinic $ sed -i '' 's/"exit": 0/"exit": int(bool(found))/' no_drop.py
+clinic $ python3 no_drop.py > mine.json; suite-gate validate mine.json && echo valid
+valid
+clinic $ echo agent/tidy | git surface --audit-json main > surface.json
+clinic $ jq -r '.findings[] | [.severity, .rule, .message] | @tsv' mine.json surface.json
+high	no-drop.table	002.sql drops a table
+medium	git-surface.deps	agent/tidy adds dependency file package.json
+high	git-surface.install	agent/tidy adds install file package.json (scripts.postinstall)
+```
+
 [Video on Bluesky](https://bsky.app/profile/jacob-adm.bsky.social/post/3n5irmut6sulr), 2026-12-25
 
 ---

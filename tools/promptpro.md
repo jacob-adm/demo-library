@@ -52,6 +52,51 @@ PromptPro can let an agent improve a saved prompt, if you allow it. Claude Code 
 
 **What it shows:** Terminal recording, the wait is sped up. The saved prompt says only Review this code. mcp.json registers a server with command promptpro and args mcp --allow-write. Without --allow-write an agent can only read. claude -p "My saved prompt Review this code gives vague answers. Improve it in PromptPro in at most four short lines." --mcp-config mcp.json, with list_prompts, show_prompt and edit_prompt allowed. Claude Code adds two lines that ask for bugs, worst first, and no style notes. promptpro show "review this" prints the new text. promptpro history "review this" lists version 1, Before an agent changed it. promptpro restore "review this" 1 brings it back. PromptPro installs the command as promptpro-cli. Link it as promptpro to type the short name used here. Install from https://github.com/jacob-adm/promptpro/releases.
 
+**The terminal session in the clip:**
+
+```console
+desk $ promptpro show "review this"
+id        899f6e67-e80a-4359-ab8e-0f2250ff59f0
+category  Coding
+blanks    none
+clipboard used: pipe text in or add --clipboard
+
+Review this code.
+
+{{clipboard}}
+desk $ cat mcp.json
+{"mcpServers": {"promptpro":
+  {"command": "promptpro", "args": ["mcp", "--allow-write"]}}}
+desk $ claude -p "My saved prompt Review this code gives vague answers. Improve it in PromptPro in at most four short lines. Keep the first line and the clipboard blank. Then say in one line what you changed." --mcp-config mcp.json --allowedTools "mcp__promptpro__list_prompts,mcp__promptpro__show_prompt,mcp__promptpro__edit_prompt"
+I added two lines between the first line and the clipboard blank: one asks for bugs and security risks, worst first, each with the quoted line, the input that breaks it and a fix; the other rules out style notes and praise and asks it to flag doubts or say if it finds nothing.
+desk $ promptpro show "review this"
+id        899f6e67-e80a-4359-ab8e-0f2250ff59f0
+category  Coding
+blanks    none
+clipboard used: pipe text in or add --clipboard
+
+Review this code.
+List bugs and security risks, worst first: quote the line, say what input breaks it, give the fix.
+Skip style and praise; mark anything you're unsure of, and say so if you find nothing.
+{{clipboard}}
+desk $ promptpro history "review this"
+VERSION  SAVED             NOTE                      TEXT
+      1  2026-12-24 19:05  Before an agent changed…  Review this code.
+
+To compare: promptpro history 899f6e67 --diff N. To bring one back: promptpro restore 899f6e67 N
+desk $ promptpro restore "review this" 1
+Restored version 1: Review this code.
+desk $ promptpro show "review this"
+id        899f6e67-e80a-4359-ab8e-0f2250ff59f0
+category  Coding
+blanks    none
+clipboard used: pipe text in or add --clipboard
+
+Review this code.
+
+{{clipboard}}
+```
+
 [Video on Bluesky](https://bsky.app/profile/jacob-adm.bsky.social/post/3n5iwg6g2vhif), 2026-12-25
 
 ---
@@ -59,6 +104,45 @@ PromptPro can let an agent improve a saved prompt, if you allow it. Claude Code 
 PromptPro can move your prompts to a new computer. Export them to one file, check what the import would do, then run it. The prompt that was already on the new computer stays. The prompts are made up.
 
 **What it shows:** Terminal recording with two made-up libraries on one computer, standing in for an old and a new laptop. On the old one, promptpro list shows 4 prompts and promptpro export prompts.json writes them to a file. Copy that file to the new computer. There, promptpro list shows 1 prompt. promptpro import prompts.json --dry-run lists 4 that would be added and changes nothing. promptpro import prompts.json adds them, and promptpro list shows all 5. The file is plain text, so treat it like the prompts themselves. PromptPro installs the command as promptpro-cli. Link it as promptpro to type the short name used here. Install from https://github.com/jacob-adm/promptpro/releases.
+
+**The terminal session in the clip:**
+
+```console
+old-laptop $ promptpro list
+  ID        CATEGORY   PROMPT
+  522148cb  Support    Answer this customer in a friendly tone.  [clipboard]
+  78f10165  Writing    Draft a release note from these commits.  [clipboard]
+  b33c2c59  Debugging  Explain this error to {{reader}}.  [reader, clipboard]
+  bf111b0b  Coding     Review this change for bugs. Name the file and the line.  [clipboard]
+
+4 prompts. * = favourite. [ ] = what to give when you use it.
+old-laptop $ promptpro export prompts.json
+Exported 4 prompts and 1 context to prompts.json
+new-laptop $ promptpro list
+  ID        CATEGORY  PROMPT
+  ef6b9da3  Planning  Plan my week around {{goal}}.  [goal]
+
+1 prompt. * = favourite. [ ] = what to give when you use it.
+new-laptop $ promptpro import prompts.json --dry-run
+Would add     522148cb  Answer this customer in a friendly tone.
+Would add     78f10165  Draft a release note from these commits.
+Would add     b33c2c59  Explain this error to {{reader}}.
+Would add     bf111b0b  Review this change for bugs. Name the file and …
+new-laptop $ promptpro import prompts.json
+Added         522148cb  Answer this customer in a friendly tone.
+Added         78f10165  Draft a release note from these commits.
+Added         b33c2c59  Explain this error to {{reader}}.
+Added         bf111b0b  Review this change for bugs. Name the file and …
+new-laptop $ promptpro list
+  ID        CATEGORY   PROMPT
+  ef6b9da3  Planning   Plan my week around {{goal}}.  [goal]
+  522148cb  Support    Answer this customer in a friendly tone.  [clipboard]
+  78f10165  Writing    Draft a release note from these commits.  [clipboard]
+  b33c2c59  Debugging  Explain this error to {{reader}}.  [reader, clipboard]
+  bf111b0b  Coding     Review this change for bugs. Name the file and the line.  [clipboard]
+
+5 prompts. * = favourite. [ ] = what to give when you use it.
+```
 
 [Video on Bluesky](https://bsky.app/profile/jacob-adm.bsky.social/post/3n5iwg6fq22q6), 2026-12-25
 
