@@ -8,6 +8,14 @@ In the sessions, `promptpro` is a link to `promptpro-cli`, which comes with the 
 
 ## Demos
 
+PromptPro 1.1.19 has a hotkey for its clip queue. Copy from a terminal, a web page and your notes, and press the key after each. Notes with a password in them are refused. Then one saved prompt takes all three clips.
+
+**What it shows:** Screen recording in the light theme on Linux. The shop, its data and the password are made up. In PromptPro open Settings, Shortcuts, click the field Add clipboard to the clip queue and press Ctrl+Alt+K. Run git log --format=%s -4, copy the four lines and press the key. A notification says 1 clip. Copy three customer requests from a web page and press it, 2 clips. Copy all of notes.txt, which holds a password, and the notification says Not added to the clip queue, it looks like a secret. Copy only the plan and press it, 3 clips. Then Ctrl+Shift+Space opens the Command Deck. The saved prompt Weekly update has [POPCLIP] three times, each takes the next clip, oldest first, and the queue is empty. The text goes into ask.md, and claude -p `<` ask.md writes the update. That wait is sped up. The hotkey is off until you set it. Install from https://github.com/jacob-adm/promptpro/releases, version 1.1.19.
+
+[Video on Bluesky](https://bsky.app/profile/jacob-adm.bsky.social/post/3n5jp3eox6npd), 2026-12-25
+
+---
+
 PromptPro lets you block a site, so nothing you select there is saved as a prompt. Here it is a payslip page. The DevTools panel can still record why the download fails, and the password you type stays out of the report.
 
 **What it shows:** Screen recording in the light theme. The payslip, the name and the password are made up. In the PromptPro side panel click the shield, type staff.test and press Enter. Select the payslip on the page, right-click and choose PromptPro: Save Selection as Prompt. A message says the selection is not saved, and the library still has 6 prompts. Password managers, some banks and sign-in sites are blocked from the start. The block covers Save Selection only. Then press F12, open the PromptPro tab, click Record steps, type the password, click Download PDF and click Stop recording. The report lists the steps, POST /api/payslip returned 500 and the names of the sent fields, month and password. It holds no typed text and no pay. Read a report before you share it. A search for payslip in the app finds no prompt. The light side panel needs PromptPro 1.1.19. Install the app and the extension from https://github.com/jacob-adm/promptpro/releases.
