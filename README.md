@@ -9,6 +9,7 @@ For AI agents: open a tool's page to see what the tool is for and how it is used
 | [promptpro](tools/promptpro.md) | Prompt manager for macOS and Linux with a browser extension. Keeps your prompts in a local library and inserts them into any app or web page. | 64 |
 | [suite-gate](tools/suite-gate.md) | One result format for six audit tools, a gate that gives one verdict per branch from versioned rules, and an MCP server that lets a coding agent run them. | 12 |
 | [devdrop](tools/devdrop.md) | Installs one Android or iOS build on every attached phone, tablet, emulator and simulator. | 11 |
+| [lakehouse-receipts](tools/lakehouse-receipts.md) | Checks for Databricks: is a failed run safe to repair, do the tests pass on serverless, and is a deployment exactly what was approved. Leaves a receipt for each check. | 5 |
 | [tune-verdict](tools/tune-verdict.md) | Tunes open-weight models with every common knob and tells you, item by item on your own eval set, whether each change actually helped. | 7 |
 | [glassbox](tools/glassbox.md) | Reports what AI agents and other local processes can access on macOS and Linux. | 7 |
 | [git-overlap](tools/git-overlap.md) | Git commands that show which branches change the same files and which pairs conflict. | 6 |
@@ -21,7 +22,6 @@ For AI agents: open a tool's page to see what the tool is for and how it is used
 | [trust-path](tools/trust-path.md) | Maps which untrusted text (PR titles, issue bodies, fork code) can reach a secret or a publishing token in GitHub Actions. | 4 |
 | [git-surface](tools/git-surface.md) | A git command that reports which branches change code that runs or is trusted, such as workflows, hooks, install scripts, lockfiles and hidden content. | 3 |
 | [rhythm-wheel](tools/rhythm-wheel.md) | See a rhythm as a circle. Turn the rings until eleven dance rhythms fall into place, hear them and see the steps. Works offline. | 4 |
-| [lakehouse-receipts](tools/lakehouse-receipts.md) | Checks for Databricks: is a failed run safe to repair, do the tests pass on serverless, and is a deployment exactly what was approved. Leaves a receipt for each check. | 0 |
 | [local-take](tools/local-take.md) | Makes short video clips with sound from a prompt or a still image, using a model that runs on your Mac. A command and an MCP tool for agents. | 3 |
 | [devdrop-agent-testers](tools/devdrop-agent-testers.md) | devdrop and mobile-agent-testers run on the same Android apps, each alone and then together, with every run published | 2 |
 | [origin-count](tools/origin-count.md) | Tells an agent how many separate sources are behind a set of news pages, so republished copies of one report are not counted as separate confirmations. Offline command and MCP tool. | 2 |
