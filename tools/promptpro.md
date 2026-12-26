@@ -8,6 +8,14 @@ In the sessions, `promptpro` is a link to `promptpro-cli`, which comes with the 
 
 ## Demos
 
+PromptPro can keep the pictures you copy, if you turn that on. Copy a chart in the browser, then copy a line of text. Both wait in the Inbox, so the chart is not lost. The report is made up.
+
+**What it shows:** Screen recording of the PromptPro 1.1.19 Mac app in the light theme, with an empty library. Capture is on, and so is Also keep pictures, which was chosen when the app first asked about capture. In a browser, a made-up weekly report shows a bar chart. A right-click on it and Copy Image copies the chart. A triple-click selects the line Order 1182 leaves the shop on Tuesday, and Command C copies it. The Inbox in PromptPro then lists both, newest first, each with the app it came from and the time. The text has a Save as prompt button. Both have Delete, and Pause capture stops the recording of copies. Free download from the releases page of the repository.
+
+[Video on Bluesky](https://bsky.app/profile/jacob-adm.bsky.social/post/3n5jv4qbqeo46), 2026-12-26
+
+---
+
 PromptPro 1.1.19 has a hotkey for its clip queue. Copy from a terminal, a web page and your notes, and press the key after each. Notes with a password in them are refused. Then one saved prompt takes all three clips.
 
 **What it shows:** Screen recording in the light theme on Linux. The shop, its data and the password are made up. In PromptPro open Settings, Shortcuts, click the field Add clipboard to the clip queue and press Ctrl+Alt+K. Run git log --format=%s -4, copy the four lines and press the key. A notification says 1 clip. Copy three customer requests from a web page and press it, 2 clips. Copy all of notes.txt, which holds a password, and the notification says Not added to the clip queue, it looks like a secret. Copy only the plan and press it, 3 clips. Then Ctrl+Shift+Space opens the Command Deck. The saved prompt Weekly update has [POPCLIP] three times, each takes the next clip, oldest first, and the queue is empty. The text goes into ask.md, and claude -p `<` ask.md writes the update. That wait is sped up. The hotkey is off until you set it. Install from https://github.com/jacob-adm/promptpro/releases, version 1.1.19.
