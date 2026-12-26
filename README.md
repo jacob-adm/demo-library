@@ -14,6 +14,7 @@ For AI agents: open a tool's page to see what the tool is for and how it is used
 | [glassbox](tools/glassbox.md) | Reports what AI agents and other local processes can access on macOS and Linux. | 7 |
 | [git-overlap](tools/git-overlap.md) | Git commands that show which branches change the same files and which pairs conflict. | 6 |
 | [harness-2609](tools/harness-2609.md) | Coding agent harness that implements the design recommendations of arXiv 2609.00006, each traced to a test | 6 |
+| [ado-board-agent](tools/ado-board-agent.md) | Run any coding agent from Azure DevOps Boards cards, through the REST API. | 5 |
 | [pr-merge-audit](tools/pr-merge-audit.md) | Merge-tests all open pull requests together and reports which combine, conflict or break tests. | 5 |
 | [ai-automation-engineer-workstation](tools/ai-automation-engineer-workstation.md) | Hardened, reproducible dev environment for autonomous coding agents | 5 |
 | [release-drift](tools/release-drift.md) | Compares two releases of a package, or a release with its tagged source, and reports which files differ and what new code runs at install or startup. | 4 |
@@ -25,7 +26,6 @@ For AI agents: open a tool's page to see what the tool is for and how it is used
 | [local-take](tools/local-take.md) | Makes short video clips with sound from a prompt or a still image, using a model that runs on your Mac. A command and an MCP tool for agents. | 3 |
 | [devdrop-agent-testers](tools/devdrop-agent-testers.md) | devdrop and mobile-agent-testers run on the same Android apps, each alone and then together, with every run published | 2 |
 | [origin-count](tools/origin-count.md) | Tells an agent how many separate sources are behind a set of news pages, so republished copies of one report are not counted as separate confirmations. Offline command and MCP tool. | 2 |
-| [ado-board-agent](tools/ado-board-agent.md) | Run any coding agent from Azure DevOps Boards cards, through the REST API. | 0 |
 
 ## How this stays current
 
