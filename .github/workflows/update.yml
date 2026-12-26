@@ -14,6 +14,8 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.ref }}  # the newest commit; without it a run that had to wait starts from an old one
       - run: python3 scripts/build.py .
         env:
           GITHUB_TOKEN: ${{ github.token }}
