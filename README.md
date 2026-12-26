@@ -26,6 +26,7 @@ For AI agents: open a tool's page to see what the tool is for and how it is used
 | [local-take](tools/local-take.md) | Makes short video clips with sound from a prompt or a still image, using a model that runs on your Mac. A command and an MCP tool for agents. | 3 |
 | [devdrop-agent-testers](tools/devdrop-agent-testers.md) | devdrop and mobile-agent-testers run on the same Android apps, each alone and then together, with every run published | 2 |
 | [origin-count](tools/origin-count.md) | Tells an agent how many separate sources are behind a set of news pages, so republished copies of one report are not counted as separate confirmations. Offline command and MCP tool. | 2 |
+| [raised-panes](tools/raised-panes.md) | Rounded, raised panes for iTerm2, in light, dark and mixed skins. | 1 |
 
 ## How this stays current
 
