@@ -6,6 +6,12 @@ Install and full documentation: https://github.com/jacob-adm/tune-verdict
 
 ## Demos
 
+tune-verdict now checks the chat template inside a GGUF, the file llama.cpp runs. On 154 tool requests, Qwen's own Qwen2.5-1.5B GGUF got 134 right with its template and 142 with the original model's. This is one small model.
+
+[Post on Bluesky](https://bsky.app/profile/jacob-adm.bsky.social/post/3n5mennfhik25), 2026-12-27
+
+---
+
 tune-verdict can keep your AI agent honest about training results. Three learning rates scored 90, 87 and 73 percent. The agent rules out only the lowest, because 90 against 87 could be luck. The scores are made up.
 
 **What it shows:** Terminal recording with made-up scores for 200 test items. A jq line shows lr-5e-4 at 90 percent, lr-1e-4 at 87 and lr-1e-5 at 73. mcp.json registers a server with command tune-verdict and args mcp. Then claude -p "Judge the three runs in runs/ with tune-verdict. Which learning rates can I rule out, and is the top one really better than the second?" --mcp-config mcp.json --allowedTools "Glob,mcp__tune-verdict__verdict". It rules out 1e-5. The other two split 24 of 200 items 15 to 9, p = 0.31, so neither is shown to be better. It suggests more test items. To add it for good, run claude mcp add tune-verdict -- tune-verdict mcp. Install with python3 -m pip install git+https://github.com/jacob-adm/tune-verdict.
