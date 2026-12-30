@@ -203,4 +203,5 @@ Reports what AI agents and other local processes can access on macOS and Linux.
 
 ## Releases
 
+- 2026-12-30: [v0.12.0](https://github.com/jacob-adm/glassbox/releases/tag/v0.12.0), [post](https://bsky.app/profile/jacob-adm.bsky.social/post/3n5vdts3cornc)
 - 2026-12-24: [v0.11.0](https://github.com/jacob-adm/glassbox/releases/tag/v0.11.0), [post](https://bsky.app/profile/jacob-adm.bsky.social/post/3n5gcyufxt2bx)
