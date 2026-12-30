@@ -11,7 +11,7 @@ For AI agents: open a tool's page to see what the tool is for and how it is used
 | [devdrop](tools/devdrop.md) | Installs one Android or iOS build on every attached phone, tablet, emulator and simulator. | 11 |
 | [tune-verdict](tools/tune-verdict.md) | Tunes open-weight models with every common knob and tells you, item by item on your own eval set, whether each change actually helped. | 8 |
 | [lakehouse-receipts](tools/lakehouse-receipts.md) | Checks for Databricks: is a failed run safe to repair, do the tests pass on serverless, and is a deployment exactly what was approved. Leaves a receipt for each check. | 5 |
-| [glassbox](tools/glassbox.md) | Reports what AI agents and other local processes can access on macOS and Linux. | 7 |
+| [glassbox](tools/glassbox.md) | Reports what AI agents, services and containers can reach on macOS and Linux. | 7 |
 | [git-overlap](tools/git-overlap.md) | Git commands that show which branches change the same files and which pairs conflict. | 6 |
 | [harness-2609](tools/harness-2609.md) | Coding agent harness that implements the design recommendations of arXiv 2609.00006, each traced to a test | 6 |
 | [ado-board-agent](tools/ado-board-agent.md) | Run any coding agent from Azure DevOps Boards cards, through the REST API. | 5 |

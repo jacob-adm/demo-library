@@ -1,6 +1,6 @@
 # glassbox
 
-Reports what AI agents and other local processes can access on macOS and Linux.
+Reports what AI agents, services and containers can reach on macOS and Linux.
 
 Install and full documentation: https://github.com/jacob-adm/glassbox
 
