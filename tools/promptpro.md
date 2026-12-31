@@ -8,6 +8,16 @@ In the sessions, `promptpro` is a link to `promptpro-cli`, which comes with the 
 
 ## Demos
 
+PromptPro 1.1.20 is out. The open prompt library now shows what your agents change in it.
+
+Here three Claude Code agents fix a checkout bug but miss another. A rewritten review prompt finds it. promptpro-cli connects them.
+
+**What it shows:** Screen recording of PromptPro 1.1.20 with a made-up plant shop. Paying with a discount code fails. The PromptPro tab in the browser's developer tools records the click, names the failed request, POST /api/pay returned 500, and saves it as a prompt. The Mac app opens that prompt and renames it. The Command Deck fills a prompt into the order note, and the clip queue drops three copied texts into one prompt. In iTerm2, promptpro use sends a prompt with three files to Claude, promptpro edit --category "To do" changes the prompt and the open app follows, and promptpro inspect finds a fake key in a log. Three Claude Code agents, Tester, Fixer and Reviewer, take the bug from the library and fix it. The Reviewer says it looks good, but an order of minus five ferns shows Paid €-91.80. The review prompt is rewritten in the app, and promptpro history --diff 1 shows the change. The same Reviewer now reports the negative order and the Fixer closes it. Paying works, minus five ferns is refused, and everything switches from dark to light. Waiting and typing are sped up or cut.
+
+[Video on Bluesky](https://bsky.app/profile/jacob-adm.bsky.social/post/3n5wmi2u32yws), 2026-12-31
+
+---
+
 PromptPro can keep the pictures you copy, if you turn that on. Copy a chart in the browser, then copy a line of text. Both wait in the Inbox, so the chart is not lost. The report is made up.
 
 **What it shows:** Screen recording of the PromptPro 1.1.19 Mac app in the light theme, with an empty library. Capture is on, and so is Also keep pictures, which was chosen when the app first asked about capture. In a browser, a made-up weekly report shows a bar chart. A right-click on it and Copy Image copies the chart. A triple-click selects the line Order 1182 leaves the shop on Tuesday, and Command C copies it. The Inbox in PromptPro then lists both, newest first, each with the app it came from and the time. The text has a Save as prompt button. Both have Delete, and Pause capture stops the recording of copies. Free download from the releases page of the repository.
