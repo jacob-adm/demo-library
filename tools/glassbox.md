@@ -6,6 +6,14 @@ Install and full documentation: https://github.com/jacob-adm/glassbox
 
 ## Demos
 
+An AI agent started from your terminal runs as you. On macOS and Linux, glassbox shows which places on a curated list such an agent can read, now including key files of ten coding agents.
+
+**What it shows:** Terminal recording of glassbox 0.12.0 on Linux. A Grafana 12.0.0 demo and an InfluxDB share a Docker network. The command docker exec grafana-demo glassbox workload --public runs the check inside the demo. It prints FAIL: 26 finding(s) not allowed, among them "172.22.0.2:8086 accepts a connection from here", which is the InfluxDB, and "the internet can be reached". Then docker network create --internal -o com.docker.network.bridge.gateway_mode_ipv4=isolated demo-only makes a closed network, and the demo is moved to it with docker network connect and docker network disconnect. The same check no longer lists the InfluxDB or the internet. It still prints FAIL: 21 finding(s) not allowed, for a password in the environment and programs such as /bin/sh that can be started.
+
+[Video on Bluesky](https://bsky.app/profile/jacob-adm.bsky.social/post/3n634wdn56ns7), 2027-01-01
+
+---
+
 glassbox can check if an app you uninstalled is really gone. Take a snapshot before you try the app and compare after you remove it. This made-up one says it was removed, but its login item and a line in the shell startup file stayed.
 
 **What it shows:** Terminal recording with a made-up app and home folder. glassbox saves a snapshot, the app is installed and then uninstalled. glassbox still lists an added login item and a changed shell startup file. After both are cleaned up by hand it reports no changes.
