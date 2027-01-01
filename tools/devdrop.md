@@ -6,6 +6,14 @@ Install and full documentation: https://github.com/jacob-adm/devdrop
 
 ## Demos
 
+Your adb and xcrun tools do the installing; devdrop drives them to put one Android or iOS build on all ready devices at once. It is not yet tested on physical Android phones, tablets or iPads.
+
+**What it shows:** Terminal recording of devdrop. One command installs and opens a demo app on three Android emulators, an iPhone simulator and an iPad simulator, and all five succeed. It ends with a screenshot of the app from each device.
+
+[Video on Bluesky](https://bsky.app/profile/jacob-adm.bsky.social/post/3n62yyctu52pc), 2027-01-01
+
+---
+
 devdrop can test the bundle you would send to Google Play. It starts the emulator, builds and signs the APK for that phone, opens the app and keeps its log and a picture. Then it switches the phone off. The app is made up.
 
 **What it shows:** Terminal recording, the waits are sped up. The Notes app is made up. devdrop devices --all --to android shows the emulator pixel_test, shutdown. devdrop boot --to pixel_test starts it. devdrop inspect notes.aab shows com.example.notes, version 2.0, target SDK 34, signing at install with bundletool. devdrop install notes.aab --to pixel_test --launch --logs logs --screenshot shots --ks upload.jks --ks-alias demo prints 1 ok and the paths of the log and the screenshot, which shows Notes 2.0. The log says opened, 0 notes on this phone. devdrop shutdown --to pixel_test switches it off. The keystore password was set beforehand. Needs the Android SDK and bundletool. Install from a clone of https://github.com/jacob-adm/devdrop with python3 -m pip install .
