@@ -6,6 +6,14 @@ Install and full documentation: https://github.com/jacob-adm/ado-board-agent
 
 ## Demos
 
+If your code is on GitHub, Copilot can already take work from Azure Boards. It doesn't support Azure Repos. ado-board-agent does, with a coding agent you choose. Two agents can't take the same card, and it closes only after the merge.
+
+**What it shows:** Terminal recording of ado-board-agent on a real Azure DevOps board with a made-up shop. It takes a card tagged ready, a coding agent writes the code, the tests pass and a pull request opens. After a person merges it, the next round closes the card.
+
+[Video on Bluesky](https://bsky.app/profile/jacob-adm.bsky.social/post/3n5yzjk6bxiua), 2027-01-01
+
+---
+
 ado-board-agent closes a card only when its work is merged. The pull request is still open, so the answer is no. After the merge the same command closes the Azure DevOps card. The shop is made up.
 
 **What it shows:** Terminal recording. An agent has finished card 39 and its pull request 19 is open. ado-board-agent finish 39 answers that the pull request is not merged yet, it is active. az boards work-item show says the card is still Active. az repos pr update --id 19 --status completed merges it. ado-board-agent finish 39 now says finished True and the card is closed. The tool also compares the merged commit with the one that passed the checks. It never merges by itself. The coding agent's work was done before the recording. Recorded on a real Azure DevOps project with a made-up shop. The organization's name is replaced on screen and waits are sped up. Install with pip install git+https://github.com/jacob-adm/ado-board-agent.
