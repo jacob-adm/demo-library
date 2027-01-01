@@ -6,6 +6,14 @@ Install and full documentation: https://github.com/jacob-adm/lakehouse-receipts
 
 ## Demos
 
+Databricks has its own impact analysis in beta. It uses lineage, so new or rarely used things can be missing. lakehouse-receipts tests the SQL of views and queries instead. It can't read notebooks, so use both.
+
+**What it shows:** Terminal recording of lakehouse-receipts on Databricks with a made-up shop. Before a column is renamed, it names a function, a saved query and a view that would stop working. For another column it finds nothing that would stop working.
+
+[Video on Bluesky](https://bsky.app/profile/jacob-adm.bsky.social/post/3n5yzjk6f54qw), 2027-01-01
+
+---
+
 lakehouse-receipts finds the facts, PromptPro holds my prompt, harness-2609 writes the note. The owner of a failed Databricks job learns what happened and what to do first. The job is made up.
 
 **What it shows:** Terminal recording. lakehouse-receipts repair RUN_ID `|` grep -E `"repair|undoes"` `|` tee check.txt keeps the findings and leaves out the owner and the address. promptpro-cli use "Write to the owner" `<` check.txt `>` task.txt fills a saved prompt with them. h2609 --mode plan --max-cost 1 "$(cat task.txt)" may only read. Its note says the job added 100 rows before it failed, that it is not safe to repair yet, and that the RESTORE command comes first. It cost 0.0121 dollars. A person should read the note before sending it. Recorded on a Databricks trial workspace. The address is replaced on screen and the waits are sped up. Install with pip install git+https://github.com/jacob-adm/lakehouse-receipts. It uses the signed-in Databricks CLI.
