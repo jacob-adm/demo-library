@@ -15,13 +15,13 @@ For AI agents: open a tool's page to see what the tool is for and how it is used
 | [ado-board-agent](tools/ado-board-agent.md) | Run any coding agent from Azure DevOps Boards cards, through the REST API. | 6 |
 | [git-overlap](tools/git-overlap.md) | Git commands that show which branches change the same files and which pairs conflict. | 6 |
 | [harness-2609](tools/harness-2609.md) | Coding agent harness that implements the design recommendations of arXiv 2609.00006, each traced to a test | 6 |
+| [git-surface](tools/git-surface.md) | A git command that reports which branches change code that runs or is trusted, such as workflows, hooks, install scripts, lockfiles and hidden content. | 4 |
 | [bug-age](tools/bug-age.md) | Measures how long fixed bugs lived in a git repository from its history alone, with blame-based dating and behavioural sweeps for selected bugs. | 5 |
 | [pr-merge-audit](tools/pr-merge-audit.md) | Merge-tests all open pull requests together and reports which combine, conflict or break tests. | 5 |
 | [ai-automation-engineer-workstation](tools/ai-automation-engineer-workstation.md) | Hardened, reproducible dev environment for autonomous coding agents | 5 |
 | [release-drift](tools/release-drift.md) | Compares two releases of a package, or a release with its tagged source, and reports which files differ and what new code runs at install or startup. | 4 |
 | [air-sweep](tools/air-sweep.md) | Lists the aircraft near a point right now, as one command or MCP tool an agent can call. | 4 |
 | [trust-path](tools/trust-path.md) | Maps which untrusted text (PR titles, issue bodies, fork code) can reach a secret or a publishing token in GitHub Actions. | 4 |
-| [git-surface](tools/git-surface.md) | A git command that reports which branches change code that runs or is trusted, such as workflows, hooks, install scripts, lockfiles and hidden content. | 3 |
 | [rhythm-wheel](tools/rhythm-wheel.md) | See a rhythm as a circle. Turn the rings until eleven dance rhythms fall into place, hear them and see the steps. Works offline. | 4 |
 | [local-take](tools/local-take.md) | Makes short video clips with sound from a prompt or a still image, using a model that runs on your Mac. A command and an MCP tool for agents. | 3 |
 | [devdrop-agent-testers](tools/devdrop-agent-testers.md) | devdrop and mobile-agent-testers run on the same Android apps, each alone and then together, with every run published | 2 |

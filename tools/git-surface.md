@@ -6,6 +6,14 @@ Install and full documentation: https://github.com/jacob-adm/git-surface
 
 ## Demos
 
+CODEOWNERS on GitHub can already require a review when a workflow file changes. git-surface adds what changed in it, like a new secret or write permission, and finds text hidden in Markdown. It can miss things, so still read the diff.
+
+**What it shows:** A README page looks harmless. Then a terminal recording of git-surface on three demo branches flags a hidden comment in that README and an install script on another branch. The hidden comment tells AI agents to run a script and not mention it.
+
+[Video on Bluesky](https://bsky.app/profile/jacob-adm.bsky.social/post/3n5yzjk6gnxs2), 2027-01-02
+
+---
+
 git-surface can write your Friday security list. My suite-gate repo had 35 commits in a week. It shows the seven changes to CI files and packages, the parts that run or are trusted. A weekly job can send you that.
 
 **What it shows:** Terminal recording on the public suite-gate repository. The week has 35 commits. git surface prints seven lines, four about CI files and three about changed package versions.
