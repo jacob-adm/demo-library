@@ -6,6 +6,14 @@ Install and full documentation: https://github.com/jacob-adm/trust-path
 
 ## Demos
 
+zizmor and poutine check more in GitHub Actions than trust-path does. What it adds is the path from outside text, like a pull request title, across workflows to a secret or AI agent. Run it beside them, not instead.
+
+**What it shows:** Terminal recording of trust-path on a demo repository. A workflow puts the pull request title into a shell command beside a deploy token, and trust-path reports the path. After a fix that passes the title as data, it reports none.
+
+[Video on Bluesky](https://bsky.app/profile/jacob-adm.bsky.social/post/3n5yzjk6hwcjg), 2027-01-02
+
+---
+
 trust-path checks workflows on your own Gitea or Forgejo server too. This made-up project moved from GitHub and fixed a hole in the old folder. Gitea reads the new one, where any comment can still reach the deploy key.
 
 **What it shows:** Terminal recording with a made-up project that has a GitHub and a Gitea workflow folder. With GitHub rules trust-path finds nothing. With Gitea rules it lists a path from an issue comment to the deploy key. After the fixed file is copied over, nothing is found.

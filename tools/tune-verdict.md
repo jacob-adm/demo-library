@@ -6,6 +6,14 @@ Install and full documentation: https://github.com/jacob-adm/tune-verdict
 
 ## Demos
 
+Kiln and MLflow can already test if one eval run beats another. tune-verdict is for sweeps of local tuning runs. It corrects for the number of runs and, if they tie, suggests the cheapest. It now reads DeepEval results.
+
+**What it shows:** Sped-up recording of the tune-verdict page during six training runs. Loss curves and scores fill in as runs finish. The final verdict says five runs are tied and recommends the cheapest.
+
+[Video on Bluesky](https://bsky.app/profile/jacob-adm.bsky.social/post/3n5yzjk6ks7ur), 2027-01-02
+
+---
+
 tune-verdict now checks the chat template inside a GGUF, the file llama.cpp runs. On 154 tool requests, Qwen's own Qwen2.5-1.5B GGUF got 134 right with its template and 142 with the original model's. This is one small model.
 
 [Post on Bluesky](https://bsky.app/profile/jacob-adm.bsky.social/post/3n5mennfhik25), 2026-12-27

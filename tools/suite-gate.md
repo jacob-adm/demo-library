@@ -6,6 +6,14 @@ Install and full documentation: https://github.com/jacob-adm/suite-gate
 
 ## Demos
 
+If you only want your GitHub workflows scanned, use zizmor. suite-gate is for reviewing branches from coding agents. It runs four of my audit tools and gives one verdict from fixed rules.
+
+**What it shows:** Terminal recording of suite-gate on two demo branches. The first adds a CI workflow, an agent file and an npm install script, and gets the verdict FAIL with seven findings. The second adds one small Python function and gets the verdict PASS.
+
+[Video on Bluesky](https://bsky.app/profile/jacob-adm.bsky.social/post/3n5yzjk6j6xae), 2027-01-02
+
+---
+
 suite-gate can check a rule you wrote yourself. This one says no branch may drop a table. It found one but still reported success, and suite-gate points that out. Once fixed, its results read like those of the other tools.
 
 **What it shows:** Terminal recording with a made-up clinic project. no_drop.py looks for DROP TABLE in .sql files and prints the audit-result/1 JSON format the suite shares. python3 no_drop.py `>` mine.json; suite-gate validate mine.json prints result.exit: is 0, must be 1 with 1 finding(s) above info. After "exit": 0 becomes "exit": int(bool(found)) the result is valid. echo agent/tidy `|` git surface --audit-json main `>` surface.json saves the findings of git-surface. One jq line, .findings[] `|` [.severity, .rule, .message] `|` @tsv, then lists both files alike. It shows a dropped table in 002.sql, a new dependency file and a postinstall script. validate checks the format and does not add your rule to the gate. Install with pip install suite-gate git-surface.
